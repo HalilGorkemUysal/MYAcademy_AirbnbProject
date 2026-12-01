@@ -1,5 +1,4 @@
 ﻿
-<script>
     (function () {
         "use strict";
     var form = document.getElementById("categoryForm");
@@ -84,4 +83,3 @@
 
     updatePreview();
     })();
-</script>

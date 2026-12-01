@@ -6,12 +6,12 @@ namespace MYAcademy_AirbnbProject.Controllers
 {
     public class CategoryController : Controller
     {
-        //private readonly ICategoryService _categoryService;
+        private readonly ICategoryService _categoryService;
 
-        //public CategoryController(ICategoryService categoryService)
-        //{
-        //    _categoryService = categoryService;
-        //}
+        public CategoryController(ICategoryService categoryService)
+        {
+            _categoryService = categoryService;
+        }
 
         public IActionResult CreateCategory()
         {
@@ -21,13 +21,19 @@ namespace MYAcademy_AirbnbProject.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto createCategoryDto)
         {
-            //await _categoryService.CreateCategoryAsync(createCategoryDto);
+            if (!ModelState.IsValid)
+            {
+                return View(createCategoryDto);
+            }
+
+            await _categoryService.CreateCategoryAsync(createCategoryDto);
             return RedirectToAction("CategoryList");
         }
 
         public async Task<IActionResult> CategoryList()
         {
-            return View();
+            var categories = await _categoryService.GetAllCategoriesAsync();
+            return View(categories);
         }
     }
 }
