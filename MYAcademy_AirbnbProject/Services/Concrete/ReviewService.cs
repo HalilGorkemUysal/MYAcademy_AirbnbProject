@@ -5,7 +5,6 @@ using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
 using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
 using MYAcademy_AirbnbProject.Settings;
-using static MongoDB.Driver.WriteConcern;
 
 namespace MYAcademy_AirbnbProject.Services.Concrete
 {
