@@ -22,6 +22,11 @@ namespace MYAcademy_AirbnbProject.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateCity(CreateCityDto createCityDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(createCityDto);
+            }
+
             await _cityService.CreateCityAsync(createCityDto);
             return RedirectToAction("CityList");
         }
@@ -44,12 +49,27 @@ namespace MYAcademy_AirbnbProject.Controllers
         public async Task<IActionResult> UpdateCity(string id)
         {
             var value = await _cityService.GetByIdCityAsync(id);
-            return View(value);
+            var updateCityDto = new UpdateCityDto
+            {
+                CityId = value.CityId,
+                CityName = value.CityName,
+                CountryName = value.CountryName,
+                Description = value.Description,
+                ImageUrl = value.ImageUrl,
+                IsActive = value.IsActive,
+            };
+
+            return View(updateCityDto);
         }
 
         [HttpPost]
         public async Task<IActionResult> UpdateCity(UpdateCityDto updateCityDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(updateCityDto);
+            }
+
             await _cityService.UpdateCityAsync(updateCityDto);
             return RedirectToAction("CityList");
         }

@@ -1,0 +1,228 @@
+﻿<style>
+    /* Köşedeki yuvarlak buton */
+    .cw-btn {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 1000;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 0;
+        background: #FF385C;
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 20px rgba(0,0,0,.2)
+    }
+
+        .cw-btn svg {
+            width: 26px;
+            height: 26px
+        }
+
+    /* Açılan sohbet penceresi (başta gizli) */
+    .cw-panel {
+        position: fixed;
+        right: 24px;
+        bottom: 92px;
+        z-index: 1000;
+        width: 360px;
+        max-width: calc(100vw - 32px);
+        height: 500px;
+        max-height: calc(100vh - 120px);
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0,0,0,.18);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        font-size: 14px
+    }
+
+        .cw-panel.is-open {
+            display: flex
+        }
+
+    .cw-head {
+        padding: 14px 16px;
+        background: #FF385C;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center
+    }
+
+        .cw-head b {
+            font-size: 15px
+        }
+
+        .cw-head button {
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer
+        }
+
+    /* Mesaj balonları */
+    .cw-msgs {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #F7F7F7
+    }
+
+    .cw-msg {
+        max-width: 85%;
+        padding: 9px 12px;
+        border-radius: 12px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        word-break: break-word
+    }
+
+        .cw-msg.user {
+            align-self: flex-end;
+            background: #FF385C;
+            color: #fff;
+            border-bottom-right-radius: 4px
+        }
+
+        .cw-msg.model {
+            align-self: flex-start;
+            background: #fff;
+            border: 1px solid #E5E7EB;
+            border-bottom-left-radius: 4px
+        }
+
+        .cw-msg.typing {
+            color: #9CA3AF;
+            font-style: italic
+        }
+
+    /* Alttaki yazma alanı */
+    .cw-form {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-top: 1px solid #E5E7EB
+    }
+
+        .cw-form input {
+            flex: 1;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid #E5E7EB;
+            border-radius: 10px;
+            font: inherit
+        }
+
+        .cw-form button {
+            height: 40px;
+            padding: 0 14px;
+            border: 0;
+            border-radius: 10px;
+            background: #FF385C;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+            .cw-form button[disabled] {
+                opacity: .5;
+                cursor: default
+            }
+</style>
+
+<!-- Köşedeki buton -->
+<button type="button" class="cw-btn" id="cwToggle" aria-label="Asistanı aç">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1121 12z" /></svg>
+</button>
+
+<!-- Sohbet penceresi -->
+<div class="cw-panel" id="cwPanel" role="dialog" aria-label="Yapay zeka asistanı">
+    <div class="cw-head">
+        <b>Asistan</b>
+        <button type="button" id="cwClose" aria-label="Kapat">×</button>
+    </div>
+    <div class="cw-msgs" id="cwMsgs">
+        <div class="cw-msg model">Merhaba! Size nasıl yardımcı olabilirim?</div>
+    </div>
+    <form class="cw-form" id="cwForm">
+        <input id="cwInput" placeholder="Mesajınızı yazın…" autocomplete="off" maxlength="1000" />
+        <button type="submit" id="cwSend">Gönder</button>
+    </form>
+</div>
+
+<script>
+    (function () {
+        var panel = document.getElementById("cwPanel");
+        var msgs = document.getElementById("cwMsgs");
+        var form = document.getElementById("cwForm");
+        var input = document.getElementById("cwInput");
+        var send = document.getElementById("cwSend");
+
+        // Sohbet geçmişi: her istekte sunucuya bunun tamamı gönderilir
+        var history = [];
+
+        // Butona basınca pencereyi aç/kapat
+        document.getElementById("cwToggle").onclick = function () {
+            panel.classList.toggle("is-open");
+            if (panel.classList.contains("is-open")) input.focus();
+        };
+        document.getElementById("cwClose").onclick = function () { panel.classList.remove("is-open"); };
+
+        // Ekrana bir mesaj balonu ekler
+        function add(role, text, extraClass) {
+            var div = document.createElement("div");
+            div.className = "cw-msg " + role + (extraClass ? " " + extraClass : "");
+            div.textContent = text;   // innerHTML değil textContent: HTML/script enjeksiyonuna karşı güvenli
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;   // en alta kaydır
+            return div;
+        }
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();   // sayfanın yenilenmesini engelle
+            var text = input.value.trim();
+            if (!text) return;
+
+            // 1) Kullanıcının mesajını ekrana ve geçmişe ekle
+            add("user", text);
+            history.push({ role: "user", text: text });
+            input.value = "";
+            send.disabled = true;
+            var typing = add("model", "Yazıyor…", "typing");
+
+            try {
+                // 2) Tüm geçmişi ChatController.Send'e gönder
+                var res = await fetch("/Chat/Send", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(history)
+                });
+                var data = await res.json();
+
+                // 3) "Yazıyor…" yazısını kaldır, cevabı göster
+                typing.remove();
+                add("model", data.reply);
+
+                // Başarılıysa cevabı geçmişe ekle; değilse gönderilen mesajı geri çıkar
+                if (res.ok) history.push({ role: "model", text: data.reply });
+                else history.pop();
+            } catch {
+                typing.remove();
+                add("model", "Bağlantı hatası, lütfen tekrar deneyin.");
+                history.pop();
+            } finally {
+                send.disabled = false;
+                input.focus();
+            }
+        });
+    })();
+</script>

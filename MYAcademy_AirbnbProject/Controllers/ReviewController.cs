@@ -21,6 +21,11 @@ namespace MYAcademy_AirbnbProject.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateReview(CreateReviewDto createReviewDto)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(createReviewDto);
+            }
+
             await _reviewService.CreateReviewAsync(createReviewDto);
             
             return RedirectToAction("ReviewList");
@@ -30,6 +35,44 @@ namespace MYAcademy_AirbnbProject.Controllers
         {
             var values = await _reviewService.GetAllReviewsAsync();
             return View(values);
+        }
+
+        public async Task<IActionResult> UpdateReview(string id)
+        {
+            var getByIdReviewDto = await _reviewService.GetByIdReviewAsync(id);
+
+            var updateReviewDto = new UpdateReviewDto
+            {
+                AppUserId = getByIdReviewDto.AppUserId,
+                Comment = getByIdReviewDto.Comment,
+                CreatedDate = getByIdReviewDto.CreatedDate,
+                HouseId = getByIdReviewDto.HouseId,
+                IsActive = getByIdReviewDto.IsActive,
+                Rating = getByIdReviewDto.Rating,
+                ReviewId = getByIdReviewDto.ReviewId,
+                Status = getByIdReviewDto.Status,
+            };
+            return View(updateReviewDto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateReview(UpdateReviewDto updateReviewDto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(updateReviewDto);
+            }
+
+            await _reviewService.UpdateReviewAsync(updateReviewDto);
+
+            return RedirectToAction("ReviewList");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> DeleteReview(string id)
+        {
+            await _reviewService.DeleteReviewAsync(id);
+            return RedirectToAction("ReviewList");
         }
     }
 }

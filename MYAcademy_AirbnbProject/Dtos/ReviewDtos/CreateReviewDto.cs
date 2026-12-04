@@ -1,4 +1,6 @@
-﻿namespace MYAcademy_AirbnbProject.Dtos.ReviewDtos
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MYAcademy_AirbnbProject.Dtos.ReviewDtos
 {
     public class CreateReviewDto
     {
