@@ -27,6 +27,7 @@ namespace MYAcademy_AirbnbProject.Dtos.AppUserDtos
         [Phone(ErrorMessage ="Geçerli bir telefon numarası giriniz")]
         [Required(ErrorMessage = "Telefon numarası zorunludur")]
         [MinLength(11,ErrorMessage ="Telefon numaranızı 11 hane olarak giriniz")]
+        [MaxLength(11, ErrorMessage = "Telefon numaranızı 11 hane olarak giriniz")]
         public string PhoneNumber { get; set; }
         public string? ProfileImageUrl { get; set; }
     }
