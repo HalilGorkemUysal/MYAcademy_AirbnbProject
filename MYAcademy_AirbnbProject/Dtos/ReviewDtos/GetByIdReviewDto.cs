@@ -1,4 +1,6 @@
-﻿namespace MYAcademy_AirbnbProject.Dtos.ReviewDtos
+﻿using MYAcademy_AirbnbProject.Entities;
+
+namespace MYAcademy_AirbnbProject.Dtos.ReviewDtos
 {
     public class GetByIdReviewDto
     {
@@ -9,6 +11,6 @@
         public int Rating { get; set; }
         public DateTime CreatedDate { get; set; }
         public bool IsActive { get; set; }
-        public string Status { get; set; }
+        public ReviewStatus Status { get; set; }
     }
 }

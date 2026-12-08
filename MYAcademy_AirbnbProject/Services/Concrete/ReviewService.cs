@@ -27,16 +27,18 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
 
         }
 
+        public async Task<bool> ChangeReviewStatusAsync(string id, ReviewStatus status)
+        {
+            var update = Builders<Review>.Update.Set(x => x.Status, status);
+            var result = await _reviewCollection.UpdateOneAsync(x => x.ReviewId == id, update);
+            return result.MatchedCount > 0;
+        }
+
         public async Task CreateReviewAsync(CreateReviewDto createReviewDto)
         {
             var value = _mapper.Map<Review>(createReviewDto);
 
             await _reviewCollection.InsertOneAsync(value);
-        }
-
-        public async Task DeleteReviewAsync(string id)
-        {
-            await _reviewCollection.DeleteOneAsync(x => x.ReviewId == id);
         }
 
         public async Task<List<ResultReviewDto>> GetAllReviewsAsync()
@@ -73,21 +75,22 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
         }
 
 
-
-
         public async Task<double> GetAverageRatingAsync()
         {
-            var values = await _reviewCollection.Find(x => x.IsActive == true && x.Status == "Onaylandı").ToListAsync();
+            var values = await _reviewCollection
+                .Find(x => x.IsActive && x.Status == ReviewStatus.Approved)
+                .ToListAsync();
 
-            return Math.Round(values.Average(x => x.Rating), 1);
+            return values.Count == 0 ? 0 : Math.Round(values.Average(x => x.Rating), 1);
         }
 
         public async Task<GetByIdReviewDto> GetByIdReviewAsync(string id)
         {
-            var value = await _reviewCollection.Find(x => x.ReviewId == id).FirstOrDefaultAsync();
+
+            var value = await _reviewCollection.Find(x => x.ReviewId == id && x.Status == ReviewStatus.Approved).FirstOrDefaultAsync();
+
             return _mapper.Map<GetByIdReviewDto>(value);
         }
-
         public async Task<long> GetLast30DaysReviewCountAsync()
         {
             var last30Days = DateTime.UtcNow.AddDays(-30);
@@ -96,18 +99,12 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
 
         public async Task<long> GetPublishedReviewCountAsync()
         {
-            return await _reviewCollection.CountDocumentsAsync(x => x.IsActive == true && x.Status == "Onaylandı");
+            return await _reviewCollection.CountDocumentsAsync(x => x.IsActive == true && x.Status == ReviewStatus.Approved);
         }
 
         public async Task<long> GetTotalReviewCountAsync()
         {
             return await _reviewCollection.CountDocumentsAsync(x => true);
-        }
-
-        public async Task UpdateReviewAsync(UpdateReviewDto updateReviewDto)
-        {
-            var value = _mapper.Map<Review>(updateReviewDto);
-            await _reviewCollection.FindOneAndReplaceAsync(x => x.ReviewId == updateReviewDto.ReviewId, value);
         }
     }
 }

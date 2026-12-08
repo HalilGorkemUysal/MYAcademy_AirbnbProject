@@ -28,9 +28,9 @@ namespace MYAcademy_AirbnbProject.Mapping
             CreateMap<UpdateCityDto, City>();
 
             CreateMap<ResultReviewDto, Review>().ReverseMap();
-            CreateMap<GetByIdReviewDto, Review>().ReverseMap();
+            //CreateMap<GetByIdReviewDto, Review>().ReverseMap();
             CreateMap<CreateReviewDto, Review>();
-            CreateMap<UpdateReviewDto, Review>();
+            //CreateMap<UpdateReviewDto, Review>();
 
             CreateMap<CreateAppUserDto, AppUser>();
 

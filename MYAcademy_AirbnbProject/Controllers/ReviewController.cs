@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
+using MYAcademy_AirbnbProject.Entities;
 using MYAcademy_AirbnbProject.Services.Abstract;
 
 namespace MYAcademy_AirbnbProject.Controllers
@@ -43,42 +44,24 @@ namespace MYAcademy_AirbnbProject.Controllers
             return View(values);
         }
 
-        public async Task<IActionResult> UpdateReview(string id)
-        {
-            var getByIdReviewDto = await _reviewService.GetByIdReviewAsync(id);
-
-            var updateReviewDto = new UpdateReviewDto
-            {
-                AppUserId = getByIdReviewDto.AppUserId,
-                Comment = getByIdReviewDto.Comment,
-                CreatedDate = getByIdReviewDto.CreatedDate,
-                HouseId = getByIdReviewDto.HouseId,
-                IsActive = getByIdReviewDto.IsActive,
-                Rating = getByIdReviewDto.Rating,
-                ReviewId = getByIdReviewDto.ReviewId,
-                Status = getByIdReviewDto.Status,
-            };
-            return View(updateReviewDto);
-        }
-
         [HttpPost]
-        public async Task<IActionResult> UpdateReview(UpdateReviewDto updateReviewDto)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangeReviewStatus(string id, ReviewStatus status)
         {
-            if (!ModelState.IsValid)
+            if (string.IsNullOrWhiteSpace(id) || !Enum.IsDefined(status))
             {
-                return View(updateReviewDto);
+                return BadRequest(new { success = false, message = "Geçersiz istek" });
             }
 
-            await _reviewService.UpdateReviewAsync(updateReviewDto);
+            var updated = await _reviewService.ChangeReviewStatusAsync(id, status);
 
-            return RedirectToAction("ReviewList");
+            if (!updated)
+            {
+                return NotFound(new { success = false, message = "Yorum bulunamadı" });
+            }
+
+            return Json(new { success = true, status = status.ToString() });
         }
 
-        [HttpGet]
-        public async Task<IActionResult> DeleteReview(string id)
-        {
-            await _reviewService.DeleteReviewAsync(id);
-            return RedirectToAction("ReviewList");
-        }
     }
 }

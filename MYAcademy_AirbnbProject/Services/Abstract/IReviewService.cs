@@ -1,5 +1,6 @@
 ﻿using MYAcademy_AirbnbProject.Dtos.CityDtos;
 using MYAcademy_AirbnbProject.Dtos.ReviewDtos;
+using MYAcademy_AirbnbProject.Entities;
 
 namespace MYAcademy_AirbnbProject.Services.Abstract
 {
@@ -8,12 +9,11 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
         Task<List<ResultReviewDto>> GetAllReviewsAsync();
         Task<GetByIdReviewDto> GetByIdReviewAsync(string id);
         Task CreateReviewAsync(CreateReviewDto createReviewDto);
-        Task DeleteReviewAsync(string id);
-        Task UpdateReviewAsync(UpdateReviewDto updateReviewDto);
         Task<double> GetAverageRatingAsync();
         Task<long> GetPublishedReviewCountAsync();
         Task<long> GetTotalReviewCountAsync();
         Task<long> GetLast30DaysReviewCountAsync();
+        Task<bool> ChangeReviewStatusAsync(string id, ReviewStatus status);
 
         Task<List<ResultReviewWithAppUsersDto>> GetAllReviewsWithAppUsersAsync();
 
