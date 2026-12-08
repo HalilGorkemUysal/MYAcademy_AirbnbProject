@@ -16,8 +16,8 @@
         public int BathroomCount { get; set; }
         public int SquareMeters { get; set; }
         public string ImageUrl { get; set; }
-        public List<string> Images { get; set; }
-        public List<string> Amenities { get; set; }
+        public List<string> Images { get; set; } = new();
+        public List<string> Amenities { get; set; } = new();
         public bool IsActive { get; set; }
         public DateTime CreatedDate { get; set; }
     }

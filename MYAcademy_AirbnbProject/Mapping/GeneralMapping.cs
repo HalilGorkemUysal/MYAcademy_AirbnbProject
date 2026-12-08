@@ -21,6 +21,7 @@ namespace MYAcademy_AirbnbProject.Mapping
             CreateMap<GetByIdHouseDto, House>().ReverseMap();
             CreateMap<CreateHouseDto, House>();
             CreateMap<UpdateHouseDto, House>();
+            CreateMap<GetByIdHouseDto, UpdateHouseDto>();
 
             CreateMap<ResultCityDto, City>().ReverseMap();
             CreateMap<GetByIdCityDto, City>().ReverseMap();

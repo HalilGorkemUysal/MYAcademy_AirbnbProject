@@ -1,0 +1,879 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using MYAcademy_AirbnbProject.Dtos.HouseDtos
+@model UpdateHouseDto
+@{
+    ViewData["Title"] = "Konaklamayı Düzenle";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+
+    var cities = ViewBag.Cities as List<SelectListItem> ?? new List<SelectListItem>();
+    var categories = ViewBag.Categories as List<SelectListItem> ?? new List<SelectListItem>();
+
+    var images = Model?.Images?.Where(x => !string.IsNullOrWhiteSpace(x)).ToList() ?? new List<string>();
+    var selectedAmenities = Model?.Amenities ?? new List<string>();
+
+    var defaultAmenities = new[]
+    {
+        "Wi-Fi", "Klima", "Isıtma", "Tam donanımlı mutfak", "Çamaşır makinesi", "Bulaşık makinesi",
+        "Ücretsiz otopark", "Havuz", "Jakuzi", "Şömine", "Balkon / Teras", "Bahçe",
+        "Deniz manzarası", "Çalışma alanı", "Televizyon", "Evcil hayvan kabul edilir"
+    };
+    var allAmenities = defaultAmenities.Union(selectedAmenities).ToList();
+
+    var price = Model is not null && Model.PricePerNight > 0
+        ? Model.PricePerNight.ToString("0", CultureInfo.InvariantCulture)
+        : "";
+    var squareMeters = Model is not null && Model.SquareMeters > 0 ? Model.SquareMeters.ToString() : "";
+    var isActive = Model?.IsActive ?? true;
+}
+
+<style>
+    /* =====================================================================
+           [CSS] UpdateHouse — CreateHouse ile aynı stiller + yayın anahtarı
+           ===================================================================== */
+    .rc-form > .card + .card {
+        margin-top: 18px
+    }
+
+    .rc-body {
+        padding: 22px 24px 22px
+    }
+
+    .rc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px 20px
+    }
+
+        .rc-grid .full {
+            grid-column: 1/-1
+        }
+
+        .rc-grid .span-2 {
+            grid-column: span 2
+        }
+
+    .rc-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0
+    }
+
+        .rc-field > label,
+        .rc-field > .rc-label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text)
+        }
+
+    .rc-req {
+        color: var(--danger-tx);
+        margin-left: 2px
+    }
+
+    .rc-input,
+    .rc-select,
+    .rc-textarea {
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-s);
+        background: #fff;
+        font: inherit;
+        font-size: 14px;
+        color: var(--text);
+        transition: border-color .15s,box-shadow .15s
+    }
+
+    .rc-select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 36px;
+        cursor: pointer;
+        background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%236B7280' stroke-width='1.8'%3E%3Cpath d='M2.5 4.5l3.5 3.5 3.5-3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center
+    }
+
+    .rc-textarea {
+        height: auto;
+        min-height: 150px;
+        padding: 10px 12px;
+        line-height: 1.55;
+        resize: vertical
+    }
+
+        .rc-input:focus,
+        .rc-select:focus,
+        .rc-textarea:focus {
+            outline: none;
+            border-color: var(--accent-dark);
+            box-shadow: 0 0 0 3px var(--accent-soft)
+        }
+
+        .rc-input.input-validation-error,
+        .rc-select.input-validation-error,
+        .rc-textarea.input-validation-error {
+            border-color: var(--danger)
+        }
+
+    .rc-hint {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+        color: var(--muted)
+    }
+
+    .field-validation-error {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--danger-tx)
+    }
+
+    .rc-summary {
+        margin-bottom: 18px
+    }
+
+        .rc-summary.validation-summary-valid {
+            display: none
+        }
+
+        .rc-summary ul {
+            margin: 0;
+            padding: 12px 14px 12px 32px;
+            border-radius: var(--radius-s);
+            background: var(--danger-bg);
+            color: var(--danger-tx);
+            font-size: 13.5px
+        }
+
+    /* Yayın durumu anahtarı */
+    .rc-switch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-s);
+        min-height: 42px
+    }
+
+        .rc-switch-row b {
+            display: block;
+            font-size: 14px;
+            font-weight: 600
+        }
+
+        .rc-switch-row small {
+            display: block;
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+    .rc-switch {
+        position: relative;
+        width: 42px;
+        height: 24px;
+        flex: none
+    }
+
+        .rc-switch input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            margin: 0;
+            cursor: pointer;
+            z-index: 1
+        }
+
+        .rc-switch span {
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background: #D1D5DB;
+            transition: background .15s
+        }
+
+            .rc-switch span::after {
+                content: "";
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: #fff;
+                box-shadow: 0 1px 2px rgba(0,0,0,.2);
+                transition: transform .15s
+            }
+
+        .rc-switch input:checked + span {
+            background: var(--success)
+        }
+
+            .rc-switch input:checked + span::after {
+                transform: translateX(18px)
+            }
+
+        .rc-switch input:focus-visible + span {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px
+        }
+
+    /* Birim etiketli input (₺, m², kişi) */
+    .rc-affix {
+        position: relative
+    }
+
+        .rc-affix .rc-input {
+            padding-right: 52px
+        }
+
+        .rc-affix > i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-style: normal;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            pointer-events: none
+        }
+
+    /* Kapak görseli + önizleme */
+    .rc-cover {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 240px;
+        gap: 20px;
+        align-items: start
+    }
+
+    .rc-cover-box {
+        aspect-ratio: 4/3;
+        border: 1px dashed var(--line);
+        border-radius: var(--radius-s);
+        background: #F7F8FA;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 12.5px;
+        text-align: center
+    }
+
+        .rc-cover-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .rc-cover-box svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+            margin: 0 auto 6px;
+            opacity: .6
+        }
+
+    /* Galeri satırları */
+    .rc-gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 10px
+    }
+
+    .rc-gal-row {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) 42px;
+        gap: 10px;
+        align-items: center
+    }
+
+    .rc-gal-thumb {
+        width: 52px;
+        height: 42px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #F7F8FA;
+        overflow: hidden
+    }
+
+        .rc-gal-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+    .rc-icon-btn {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-s);
+        background: #fff;
+        color: var(--muted);
+        cursor: pointer;
+        transition: color .15s,border-color .15s,background .15s
+    }
+
+        .rc-icon-btn:hover {
+            color: var(--danger-tx);
+            border-color: var(--danger);
+            background: var(--danger-bg)
+        }
+
+        .rc-icon-btn svg {
+            width: 18px;
+            height: 18px
+        }
+
+    .rc-add-btn {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 0 14px;
+        border: 1px dashed var(--line);
+        border-radius: var(--radius-s);
+        background: #fff;
+        font: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        transition: border-color .15s,background .15s
+    }
+
+        .rc-add-btn:hover {
+            border-color: var(--accent-dark);
+            background: var(--accent-soft)
+        }
+
+        .rc-add-btn svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .rc-add-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed
+        }
+
+    /* Olanak çipleri */
+    .rc-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px
+    }
+
+    .rc-chip {
+        position: relative
+    }
+
+        .rc-chip input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .rc-chip span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 38px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            font-size: 13.5px;
+            color: var(--text);
+            cursor: pointer;
+            user-select: none;
+            transition: border-color .15s,background .15s
+        }
+
+            .rc-chip span::before {
+                content: "";
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                border: 1.5px solid #CBD0D6;
+                flex: none;
+                transition: background .15s,border-color .15s
+            }
+
+        .rc-chip:hover span {
+            border-color: var(--accent-dark)
+        }
+
+        .rc-chip input:checked + span {
+            border-color: var(--accent-dark);
+            background: var(--accent-soft);
+            font-weight: 600
+        }
+
+            .rc-chip input:checked + span::before {
+                border-color: var(--accent-dark);
+                background: var(--accent-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/10px no-repeat
+            }
+
+        .rc-chip input:focus-visible + span {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px
+        }
+
+    .rc-chip-add {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+        max-width: 420px
+    }
+
+        .rc-chip-add .rc-add-btn {
+            flex: none;
+            height: 42px;
+            border-style: solid
+        }
+
+    .rc-foot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 14px 24px;
+        border-top: 1px solid var(--line);
+        background: #FAFBFC;
+        border-radius: 0 0 var(--radius) var(--radius)
+    }
+
+    @@media (max-width:1100px) {
+        .rc-grid {
+            grid-template-columns: 1fr 1fr
+        }
+
+            .rc-grid .span-2 {
+                grid-column: 1/-1
+            }
+    }
+
+    @@media (max-width:760px) {
+        .rc-body {
+            padding: 18px 16px
+        }
+
+        .rc-grid,
+        .rc-cover {
+            grid-template-columns: 1fr
+        }
+
+        .rc-foot {
+            padding: 12px 16px
+        }
+
+            .rc-foot .btn {
+                flex: 1
+            }
+    }
+</style>
+
+<!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
+<section class="page-head">
+    <div>
+        <h1>Konaklamayı Düzenle</h1>
+        <p>@(string.IsNullOrWhiteSpace(Model?.Title) ? "İlan bilgilerini güncelleyin." : Model.Title)</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-ghost" asp-action="HouseList">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+            Listeye Dön
+        </a>
+    </div>
+</section>
+
+<form asp-action="UpdateHouse" method="post" class="rc-form" id="houseForm">
+    <input type="hidden" asp-for="HouseId" />
+
+    <!-- ▼▼▼ 1. Temel bilgiler ▼▼▼ -->
+    <section class="card" aria-labelledby="basicTitle">
+        <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <h2 id="basicTitle">Temel Bilgiler</h2>
+            <span class="meta"><span class="rc-req">*</span> zorunlu alanlar</span>
+        </div>
+        <div class="rc-body">
+            <div asp-validation-summary="ModelOnly" class="rc-summary"></div>
+
+            <div class="rc-grid">
+                <div class="rc-field span-2">
+                    <label asp-for="Title">İlan başlığı <span class="rc-req">*</span></label>
+                    <input asp-for="Title" class="rc-input" maxlength="150" autocomplete="off"
+                           placeholder="Örn. Boğaz manzaralı modern daire" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="rc-field">
+                    <label asp-for="CategoryId">Kategori <span class="rc-req">*</span></label>
+                    <select asp-for="CategoryId" asp-items="categories" class="rc-select">
+                        <option value="">Kategori seçin</option>
+                    </select>
+                    <span asp-validation-for="CategoryId"></span>
+                </div>
+
+                <div class="rc-field full">
+                    <label asp-for="Description">Açıklama <span class="rc-req">*</span></label>
+                    <textarea asp-for="Description" class="rc-textarea" maxlength="3000"
+                              placeholder="Konaklamayı, çevresini ve misafirleri neyin beklediğini anlatın…"></textarea>
+                    <div class="rc-hint">
+                        <span asp-validation-for="Description"></span>
+                        <span><span id="descCount">@(Model?.Description?.Length ?? 0)</span>/3000</span>
+                    </div>
+                </div>
+
+                <div class="rc-field full">
+                    <span class="rc-label">Yayın durumu</span>
+                    <div class="rc-switch-row">
+                        <div>
+                            <b id="activeText">@(isActive ? "Yayında" : "Pasif")</b>
+                            <small>Açıksa ilan sitede misafirlere görünür.</small>
+                        </div>
+                        <label class="rc-switch">
+                            <input asp-for="IsActive" type="checkbox" aria-label="Yayın durumu" />
+                            <span></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ▼▼▼ 2. Konum ▼▼▼ -->
+    <section class="card" aria-labelledby="locationTitle">
+        <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <h2 id="locationTitle">Konum</h2>
+            <span class="meta">Adres misafirlere rezervasyon sonrası gösterilir</span>
+        </div>
+        <div class="rc-body">
+            <div class="rc-grid">
+                <div class="rc-field">
+                    <label asp-for="CityId">Şehir <span class="rc-req">*</span></label>
+                    <select asp-for="CityId" asp-items="cities" class="rc-select">
+                        <option value="">Şehir seçin</option>
+                    </select>
+                    <span asp-validation-for="CityId"></span>
+                </div>
+
+                <div class="rc-field">
+                    <label asp-for="District">Semt / İlçe <span class="rc-req">*</span></label>
+                    <input asp-for="District" class="rc-input" maxlength="100" placeholder="Örn. Beşiktaş" />
+                    <span asp-validation-for="District"></span>
+                </div>
+
+                <div class="rc-field full">
+                    <label asp-for="Address">Açık adres <span class="rc-req">*</span></label>
+                    <input asp-for="Address" class="rc-input" maxlength="300"
+                           placeholder="Mahalle, cadde, sokak, bina ve daire no" />
+                    <span asp-validation-for="Address"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ▼▼▼ 3. Kapasite & fiyat ▼▼▼ -->
+    <section class="card" aria-labelledby="capacityTitle">
+        <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <h2 id="capacityTitle">Kapasite ve Fiyat</h2>
+        </div>
+        <div class="rc-body">
+            <div class="rc-grid">
+                <div class="rc-field">
+                    <label asp-for="PricePerNight">Gecelik fiyat <span class="rc-req">*</span></label>
+                    <div class="rc-affix">
+                        <input asp-for="PricePerNight" type="number" min="1" step="1" class="rc-input"
+                               value="@price" placeholder="Örn. 2500" />
+                        <i>₺</i>
+                    </div>
+                    <span asp-validation-for="PricePerNight"></span>
+                </div>
+
+                <div class="rc-field">
+                    <label asp-for="GuestCapacity">Misafir kapasitesi <span class="rc-req">*</span></label>
+                    <div class="rc-affix">
+                        <input asp-for="GuestCapacity" type="number" min="1" max="50" step="1" class="rc-input" />
+                        <i>kişi</i>
+                    </div>
+                    <span asp-validation-for="GuestCapacity"></span>
+                </div>
+
+                <div class="rc-field">
+                    <label asp-for="SquareMeters">Büyüklük <span class="rc-req">*</span></label>
+                    <div class="rc-affix">
+                        <input asp-for="SquareMeters" type="number" min="1" max="10000" step="1" class="rc-input"
+                               value="@squareMeters" placeholder="Örn. 120" />
+                        <i>m²</i>
+                    </div>
+                    <span asp-validation-for="SquareMeters"></span>
+                </div>
+
+                <div class="rc-field">
+                    <label asp-for="BedroomCount">Yatak odası</label>
+                    <input asp-for="BedroomCount" type="number" min="0" max="30" step="1" class="rc-input" />
+                    <span asp-validation-for="BedroomCount"></span>
+                </div>
+
+                <div class="rc-field">
+                    <label asp-for="BedCount">Yatak <span class="rc-req">*</span></label>
+                    <input asp-for="BedCount" type="number" min="1" max="50" step="1" class="rc-input" />
+                    <span asp-validation-for="BedCount"></span>
+                </div>
+
+                <div class="rc-field">
+                    <label asp-for="BathroomCount">Banyo</label>
+                    <input asp-for="BathroomCount" type="number" min="0" max="20" step="1" class="rc-input" />
+                    <span asp-validation-for="BathroomCount"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ▼▼▼ 4. Görseller ▼▼▼ -->
+    <section class="card" aria-labelledby="imagesTitle">
+        <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <h2 id="imagesTitle">Görseller</h2>
+            <span class="meta">Görsel bağlantılarını (URL) girin</span>
+        </div>
+        <div class="rc-body">
+            <div class="rc-cover">
+                <div class="rc-field">
+                    <label asp-for="ImageUrl">Kapak görseli <span class="rc-req">*</span></label>
+                    <input asp-for="ImageUrl" type="url" class="rc-input" autocomplete="off" spellcheck="false"
+                           placeholder="https://…/kapak.jpg" />
+                    <span asp-validation-for="ImageUrl"></span>
+                    <div class="rc-hint"><span>Listede ve ilan sayfasının üstünde görünen ana görsel.</span></div>
+
+                    <span class="rc-label" style="margin-top:14px">Galeri görselleri</span>
+                    <div class="rc-gallery" id="gallery">
+                        @foreach (var img in images)
+                        {
+                            <div class="rc-gal-row">
+                                <span class="rc-gal-thumb"><img src="@img" alt="" /></span>
+                                <input type="url" name="Images" class="rc-input" value="@img" autocomplete="off" spellcheck="false" placeholder="https://…/gorsel.jpg" />
+                                <button type="button" class="rc-icon-btn" data-remove-image aria-label="Görseli kaldır">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                                </button>
+                            </div>
+                        }
+                    </div>
+                    <button type="button" class="rc-add-btn" id="addImage">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                        Görsel ekle <span style="color:var(--muted);font-weight:500">(<span id="galleryCount">@images.Count</span>/12)</span>
+                    </button>
+                </div>
+
+                <div class="rc-field">
+                    <span class="rc-label">Kapak önizleme</span>
+                    <div class="rc-cover-box">
+                        <img id="coverImg" src="@Model?.ImageUrl" alt="Kapak önizleme" @(string.IsNullOrWhiteSpace(Model?.ImageUrl) ? "hidden" : "") />
+                        <span id="coverEmpty" @(string.IsNullOrWhiteSpace(Model?.ImageUrl) ? "" : "hidden")>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><circle cx="8.5" cy="10" r="1.8" /><path d="M21 16l-5-5-8.5 8.5" /></svg>
+                            Görsel URL'si girildiğinde<br />önizleme burada görünür
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <template id="galleryRowTpl">
+                <div class="rc-gal-row">
+                    <span class="rc-gal-thumb"><img alt="" hidden /></span>
+                    <input type="url" name="Images" class="rc-input" autocomplete="off" spellcheck="false" placeholder="https://…/gorsel.jpg" />
+                    <button type="button" class="rc-icon-btn" data-remove-image aria-label="Görseli kaldır">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                    </button>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <!-- ▼▼▼ 5. Olanaklar ▼▼▼ -->
+    <section class="card" aria-labelledby="amenitiesTitle">
+        <div class="card-head" style="padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <h2 id="amenitiesTitle">Olanaklar</h2>
+            <span class="meta"><b id="amenityCount">@selectedAmenities.Count</b> olanak seçildi</span>
+        </div>
+        <div class="rc-body">
+            <div class="rc-chips" id="amenityChips">
+                @foreach (var amenity in allAmenities)
+                {
+                    <label class="rc-chip">
+                        <input type="checkbox" name="Amenities" value="@amenity" @(selectedAmenities.Contains(amenity) ? "checked" : "") />
+                        <span>@amenity</span>
+                    </label>
+                }
+            </div>
+
+            <div class="rc-chip-add">
+                <input type="text" id="customAmenity" class="rc-input" maxlength="40" placeholder="Listede olmayan bir olanak yazın…" />
+                <button type="button" class="rc-add-btn" id="addAmenity">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                    Ekle
+                </button>
+            </div>
+        </div>
+
+        <div class="rc-foot">
+            <a class="btn btn-ghost" asp-action="HouseList">Vazgeç</a>
+            <button type="submit" class="btn btn-accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                Değişiklikleri Kaydet
+            </button>
+        </div>
+    </section>
+</form>
+
+<script>
+    (function () {
+        const MAX_IMAGES = 12;
+
+        // ----- Açıklama karakter sayacı -----
+        const desc = document.getElementById("Description");
+        const descCount = document.getElementById("descCount");
+        if (desc instanceof HTMLTextAreaElement && descCount) {
+            desc.addEventListener("input", function () { descCount.textContent = String(desc.value.length); });
+        }
+
+        // ----- Yayın durumu metni -----
+        const activeInput = document.getElementById("IsActive");
+        const activeText = document.getElementById("activeText");
+        if (activeInput instanceof HTMLInputElement && activeText) {
+            activeInput.addEventListener("change", function () {
+                activeText.textContent = activeInput.checked ? "Yayında" : "Pasif";
+            });
+        }
+
+        // ----- Kapak önizleme -----
+        const coverInput = document.getElementById("ImageUrl");
+        const coverImg = document.getElementById("coverImg");
+        const coverEmpty = document.getElementById("coverEmpty");
+        if (coverInput instanceof HTMLInputElement && coverImg instanceof HTMLImageElement && coverEmpty) {
+            const showEmpty = function () { coverImg.hidden = true; coverEmpty.hidden = false; };
+            coverImg.addEventListener("load", function () { coverImg.hidden = false; coverEmpty.hidden = true; });
+            coverImg.addEventListener("error", showEmpty);
+            coverInput.addEventListener("input", function () {
+                const v = coverInput.value.trim();
+                if (v) { coverImg.src = v; } else { coverImg.removeAttribute("src"); showEmpty(); }
+            });
+        }
+
+        // ----- Galeri -----
+        const gallery = document.getElementById("gallery");
+        const tpl = document.getElementById("galleryRowTpl");
+        const addImage = document.getElementById("addImage");
+        const galleryCount = document.getElementById("galleryCount");
+
+        if (gallery && tpl instanceof HTMLTemplateElement && addImage instanceof HTMLButtonElement && galleryCount) {
+            const refresh = function () {
+                const n = gallery.querySelectorAll(".rc-gal-row").length;
+                galleryCount.textContent = String(n);
+                addImage.disabled = n >= MAX_IMAGES;
+            };
+
+            addImage.addEventListener("click", function () {
+                if (gallery.querySelectorAll(".rc-gal-row").length >= MAX_IMAGES) return;
+                gallery.appendChild(tpl.content.cloneNode(true));
+                const inputs = gallery.querySelectorAll('input[name="Images"]');
+                const last = inputs[inputs.length - 1];
+                if (last instanceof HTMLInputElement) last.focus();
+                refresh();
+            });
+
+            gallery.addEventListener("click", function (e) {
+                const t = e.target;
+                if (!(t instanceof Element)) return;
+                const btn = t.closest("[data-remove-image]");
+                const row = btn ? btn.closest(".rc-gal-row") : null;
+                if (row) { row.remove(); refresh(); }
+            });
+
+            gallery.addEventListener("input", function (e) {
+                const input = e.target;
+                if (!(input instanceof HTMLInputElement)) return;
+                const row = input.closest(".rc-gal-row");
+                const img = row ? row.querySelector("img") : null;
+                if (!(img instanceof HTMLImageElement)) return;
+                const v = input.value.trim();
+                if (v) { img.src = v; img.hidden = false; } else { img.removeAttribute("src"); img.hidden = true; }
+            });
+
+            gallery.addEventListener("error", function (e) {
+                const img = e.target;
+                if (img instanceof HTMLImageElement) img.hidden = true;
+            }, true);
+
+            refresh();
+        }
+
+        // ----- Olanaklar -----
+        const chips = document.getElementById("amenityChips");
+        const amenityCount = document.getElementById("amenityCount");
+        const customInput = document.getElementById("customAmenity");
+        const addAmenity = document.getElementById("addAmenity");
+
+        if (chips && amenityCount && customInput instanceof HTMLInputElement && addAmenity) {
+            const refreshAmenities = function () {
+                amenityCount.textContent = String(chips.querySelectorAll('input[name="Amenities"]:checked').length);
+            };
+
+            chips.addEventListener("change", refreshAmenities);
+
+            const addCustom = function () {
+                const value = customInput.value.trim();
+                if (!value) return;
+
+                const existing = Array.from(chips.querySelectorAll('input[name="Amenities"]'))
+                    .find(function (i) { return i instanceof HTMLInputElement && i.value.toLowerCase() === value.toLowerCase(); });
+
+                if (existing instanceof HTMLInputElement) {
+                    existing.checked = true;
+                } else {
+                    const label = document.createElement("label");
+                    label.className = "rc-chip";
+                    const input = document.createElement("input");
+                    input.type = "checkbox";
+                    input.name = "Amenities";
+                    input.value = value;
+                    input.checked = true;
+                    const span = document.createElement("span");
+                    span.textContent = value;
+                    label.appendChild(input);
+                    label.appendChild(span);
+                    chips.appendChild(label);
+                }
+
+                customInput.value = "";
+                customInput.focus();
+                refreshAmenities();
+            };
+
+            addAmenity.addEventListener("click", addCustom);
+            customInput.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") { e.preventDefault(); addCustom(); }
+            });
+        }
+
+        // ----- Gönderirken boş galeri satırlarını kaldır -----
+        const form = document.getElementById("houseForm");
+        if (form instanceof HTMLFormElement && gallery) {
+            form.addEventListener("submit", function () {
+                gallery.querySelectorAll('input[name="Images"]').forEach(function (i) {
+                    if (i instanceof HTMLInputElement && !i.value.trim()) {
+                        const row = i.closest(".rc-gal-row");
+                        if (row) row.remove();
+                    }
+                });
+            });
+        }
+    })();
+</script>
