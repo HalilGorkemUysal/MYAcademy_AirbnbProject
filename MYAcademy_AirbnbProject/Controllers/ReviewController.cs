@@ -37,6 +37,12 @@ namespace MYAcademy_AirbnbProject.Controllers
             return View(values);
         }
 
+        public async Task<IActionResult> ReviewList2()
+        {
+            var values = await _reviewService.GetAllReviewsWithAppUsersAsync();
+            return View(values);
+        }
+
         public async Task<IActionResult> UpdateReview(string id)
         {
             var getByIdReviewDto = await _reviewService.GetByIdReviewAsync(id);

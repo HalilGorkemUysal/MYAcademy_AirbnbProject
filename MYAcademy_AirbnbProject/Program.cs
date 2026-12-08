@@ -5,14 +5,18 @@ using MYAcademy_AirbnbProject.Settings;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.Configure<MongoDbSettings>(
+builder.Services.Configure<MongoDbSettings>( //OptionsPattern
     builder.Configuration.GetSection("MongoDbSettings"));
 
+//AutoMapper
 builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
+//Dependency Injection
 builder.Services.AddScoped<ICategoryService,CategoryService>();
 builder.Services.AddScoped<ICityService,CityService>();
 builder.Services.AddScoped<IReviewService,ReviewService>();
+builder.Services.AddScoped<IAppUserService,AppUserService>();
+
 
 builder.Services.AddControllersWithViews();
 
