@@ -23,7 +23,8 @@ namespace MYAcademy_AirbnbProject.ViewComponents.ReviewViewComponents
             var houses = await _houseService.GetActiveHousesAsync();
             var categories = await _categoryService.GetAllCategoriesAsync();
 
-            var values = stats
+            // 1) Bütün kategorileri hesapla (kesmeden)
+            var all = stats
                 // Yorumları evlerle eşleştir (sadece yayındaki evler)
                 .Join(houses,
                       s => s.HouseId,
@@ -47,10 +48,13 @@ namespace MYAcademy_AirbnbProject.ViewComponents.ReviewViewComponents
                 })
                 .OrderByDescending(x => x.AverageRating)
                 .ThenByDescending(x => x.ReviewCount)
-                .Take(take)
                 .ToList();
 
-            return View(values);
+            // 2) En düşük kategori TAM listeden seçilir (ilk 5'in dışında kalsa bile)
+            ViewData["Lowest"] = all.Count > 1 ? all.Last() : null;
+
+            // 3) Ekranda sadece ilk 'take' kadar kategori gösterilir
+            return View(all.Take(take).ToList());
         }
     }
 }

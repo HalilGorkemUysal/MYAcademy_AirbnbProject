@@ -5,8 +5,7 @@
     var tr = new CultureInfo("tr-TR");
     var cats = Model ?? new List<ResultCategoryScoreDto>();
 
-    // En düşük puanlı kategori (en az 2 kategori varsa anlamlı)
-    var lowest = cats.Count > 1 ? cats.OrderBy(x => x.AverageRating).First() : null;
+    var lowest = ViewData["Lowest"] as ResultCategoryScoreDto;
 }
 
 <article class="rl-panel">
