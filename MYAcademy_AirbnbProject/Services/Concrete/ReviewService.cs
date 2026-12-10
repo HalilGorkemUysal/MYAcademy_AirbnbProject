@@ -47,6 +47,37 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             return _mapper.Map<List<ResultReviewDto>>(values);
         }
 
+        public async Task<List<ResultReviewWithAppUsersDto>> GetHouseReviewsByHouseIdWithAppUsersAsync(string id)
+        {
+            var reviews = await _reviewCollection.Find(x => x.HouseId == id).ToListAsync();
+
+            var resultReviewWithAppUsersDtoList = new List<ResultReviewWithAppUsersDto>();
+
+            foreach (var item in reviews)
+            {
+                var resultReviewWithAppUsersDto = new ResultReviewWithAppUsersDto();
+
+                resultReviewWithAppUsersDto.ReviewId = item.ReviewId;
+                resultReviewWithAppUsersDto.HouseId = item.HouseId;
+                resultReviewWithAppUsersDto.AppUserId = item.AppUserId;
+                resultReviewWithAppUsersDto.Comment = item.Comment;
+                resultReviewWithAppUsersDto.Rating = item.Rating;
+                resultReviewWithAppUsersDto.CreatedDate = item.CreatedDate;
+                resultReviewWithAppUsersDto.IsActive = item.IsActive;
+                resultReviewWithAppUsersDto.Status = item.Status;
+
+                var relatedUser = await _appUserCollection.Find(x => x.AppUserId == item.AppUserId).FirstOrDefaultAsync();
+
+                resultReviewWithAppUsersDto.FirstName = relatedUser.FirstName;
+                resultReviewWithAppUsersDto.LastName = relatedUser.LastName;
+
+                resultReviewWithAppUsersDtoList.Add(resultReviewWithAppUsersDto);
+
+            }
+
+            return resultReviewWithAppUsersDtoList;
+        }
+
         public async Task<List<ResultReviewWithAppUsersDto>> GetAllReviewsWithAppUsersAsync()
         {
             var reviews = await _reviewCollection.Find(x => true).ToListAsync();

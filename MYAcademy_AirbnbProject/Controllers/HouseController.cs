@@ -11,14 +11,16 @@ namespace MYAcademy_AirbnbProject.Controllers
         private readonly IHouseService _houseService;
         private readonly ICityService _cityService;
         private readonly ICategoryService _categoryService;
+        private readonly IReviewService _reviewService;//Detay sayfası için gerekli.
         private readonly IMapper _mapper;
 
-        public HouseController(IHouseService houseService, ICityService cityService, ICategoryService categoryService, IMapper mapper)
+        public HouseController(IHouseService houseService, ICityService cityService, ICategoryService categoryService, IMapper mapper, IReviewService reviewService)
         {
             _houseService = houseService;
             _cityService = cityService;
             _categoryService = categoryService;
             _mapper = mapper;
+            _reviewService = reviewService;
         }
 
         public async Task<IActionResult> HouseList()
@@ -130,6 +132,47 @@ namespace MYAcademy_AirbnbProject.Controllers
             }
 
             return RedirectToAction("HouseList");
+        }
+
+        public async Task<IActionResult> HouseDetail(string id)
+        {
+            var getByIdHouseDto = await _houseService.GetByIdHouseAsync(id);
+
+            if (getByIdHouseDto is null)
+            {
+                return NotFound();
+            }
+
+            var getByIdCityDto = await _cityService.GetByIdCityAsync(getByIdHouseDto.CityId);
+
+            var getByIdCategoryDto = await _categoryService.GetByIdCategoryAsync(getByIdHouseDto.CategoryId);
+
+            var list = await _reviewService.GetHouseReviewsByHouseIdWithAppUsersAsync(id);
+
+            var houseDetailDto = new HouseDetailDto
+            {
+                HouseId = getByIdHouseDto.HouseId,
+                Title = getByIdHouseDto.Title,
+                Description = getByIdHouseDto.Description,
+                Address = getByIdHouseDto.Address,
+                District = getByIdHouseDto.District,
+                PricePerNight = getByIdHouseDto.PricePerNight,
+                GuestCapacity = getByIdHouseDto.GuestCapacity,
+                BedroomCount = getByIdHouseDto.BedroomCount,
+                BedCount = getByIdHouseDto.BedCount,
+                BathroomCount = getByIdHouseDto.BathroomCount,
+                SquareMeters = getByIdHouseDto.SquareMeters,
+                ImageUrl = getByIdHouseDto.ImageUrl,
+                Images = getByIdHouseDto.Images,
+                Amenities = getByIdHouseDto.Amenities,
+                CityName = getByIdCityDto.CityName,
+                CountryName = getByIdCityDto.CountryName,
+                CategoryName = getByIdCategoryDto.CategoryName,
+
+                ResultReviewWithAppUsersDtos = list
+            };
+
+            return View(houseDetailDto);
         }
 
         private async Task LoadDropdownsAsync()
