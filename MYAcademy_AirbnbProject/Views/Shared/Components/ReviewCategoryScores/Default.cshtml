@@ -1,0 +1,46 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Dtos.ReviewDtos
+@model List<ResultCategoryScoreDto>
+@{
+    var tr = new CultureInfo("tr-TR");
+    var cats = Model ?? new List<ResultCategoryScoreDto>();
+
+    // En düşük puanlı kategori (en az 2 kategori varsa anlamlı)
+    var lowest = cats.Count > 1 ? cats.OrderBy(x => x.AverageRating).First() : null;
+}
+
+<article class="rl-panel">
+    <div class="rl-panel-head">
+        <h2>Kategori Puanları</h2>
+        <span>5 üzerinden</span>
+    </div>
+
+    @if (!cats.Any())
+    {
+        <p class="rl-cat-foot" style="margin-top:8px">Henüz yayında yorumu olan kategori yok.</p>
+    }
+    else
+    {
+        <div class="rl-cats">
+            @foreach (var c in cats)
+            {
+                var isLow = lowest != null && c.CategoryId == lowest.CategoryId;
+                var width = (c.AverageRating / 5 * 100).ToString("0", CultureInfo.InvariantCulture);
+
+                <div class="rl-cat @(isLow ? "is-low" : "")"
+                     title="@c.ReviewCount yorum · @c.HouseCount konaklama">
+                    <span>@c.CategoryName</span>
+                    <b>@c.AverageRating.ToString("0.0", tr)</b>
+                    <span class="rl-bar"><i style="width:@width%"></i></span>
+                </div>
+            }
+        </div>
+
+        @if (lowest != null)
+        {
+            <p class="rl-cat-foot">
+                Gelişime en açık kategori: <b>@lowest.CategoryName</b> (@lowest.AverageRating.ToString("0.0", tr))
+            </p>
+        }
+    }
+</article>

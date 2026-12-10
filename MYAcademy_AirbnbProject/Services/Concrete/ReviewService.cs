@@ -130,37 +130,90 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             return dto;
         }
 
-
-        public async Task<double> GetAverageRatingAsync()
+        public async Task<ResultReviewRatingDistributionDto> GetRatingDistributionAsync()
         {
-            var values = await _reviewCollection
+            // Sadece puanları çek (yorum metni vs. gerekmiyor)
+            var ratings = await _reviewCollection
                 .Find(x => x.IsActive && x.Status == ReviewStatus.Approved)
+                .Project(x => x.Rating)
                 .ToListAsync();
 
-            return values.Count == 0 ? 0 : Math.Round(values.Average(x => x.Rating), 1);
+            var total = ratings.Count;
+
+            var result = new ResultReviewRatingDistributionDto
+            {
+                TotalCount = total,
+                AverageRating = total == 0 ? 0 : Math.Round(ratings.Average(), 1)
+            };
+
+            for (var star = 5; star >= 1; star--)
+            {
+                var count = ratings.Count(x => x == star);
+
+                result.Ratings.Add(new RatingCountDto
+                {
+                    Star = star,
+                    Count = count,
+                    Percent = total == 0 ? 0 : (int)Math.Round(count * 100.0 / total)
+                });
+            }
+
+            return result;
         }
 
-        public async Task<GetByIdReviewDto> GetByIdReviewAsync(string id)
+        public async Task<List<HouseRatingStatDto>> GetHouseRatingStatsAsync()
         {
+            // Sadece HouseId ve Rating alanlarını çek
+            var reviews = await _reviewCollection
+                .Find(x => x.IsActive && x.Status == ReviewStatus.Approved)
+                .Project(x => new { x.HouseId, x.Rating })
+                .ToListAsync();
 
-            var value = await _reviewCollection.Find(x => x.ReviewId == id && x.Status == ReviewStatus.Approved).FirstOrDefaultAsync();
-
-            return _mapper.Map<GetByIdReviewDto>(value);
+            return reviews
+                .Where(x => !string.IsNullOrWhiteSpace(x.HouseId))
+                .GroupBy(x => x.HouseId)
+                .Select(g => new HouseRatingStatDto
+                {
+                    HouseId = g.Key,
+                    AverageRating = Math.Round(g.Average(x => x.Rating), 1),
+                    ReviewCount = g.Count()
+                })
+                .ToList();
         }
-        public async Task<long> GetLast30DaysReviewCountAsync()
+
+        public async Task<ResultReviewStatisticsDto> GetReviewStatisticsAsync()
         {
+            var reviews = await _reviewCollection
+                .Find(x => true)
+                .Project(x => new { x.Rating, x.Status, x.IsActive, x.CreatedDate })
+                .ToListAsync();
+
+            var published = reviews.Where(x => x.IsActive && x.Status == ReviewStatus.Approved).ToList();
+            var pending = reviews.Where(x => x.Status == ReviewStatus.Pending).ToList();
             var last30Days = DateTime.UtcNow.AddDays(-30);
-            return await _reviewCollection.CountDocumentsAsync(x => x.CreatedDate >= last30Days && x.CreatedDate <= DateTime.UtcNow);
-        }
 
-        public async Task<long> GetPublishedReviewCountAsync()
-        {
-            return await _reviewCollection.CountDocumentsAsync(x => x.IsActive == true && x.Status == ReviewStatus.Approved);
-        }
+            var rejectedCount = reviews.Count(x => x.Status == ReviewStatus.Rejected);
+            var inactiveCount = reviews.Count(x => !x.IsActive && x.Status != ReviewStatus.Rejected);
+            var positiveCount = published.Count(x => x.Rating >= 4);
 
-        public async Task<long> GetTotalReviewCountAsync()
-        {
-            return await _reviewCollection.CountDocumentsAsync(x => true);
+            return new ResultReviewStatisticsDto
+            {
+                AverageRating = published.Count == 0 ? 0 : Math.Round(published.Average(x => x.Rating), 1),
+                PublishedCount = published.Count,
+
+                TotalCount = reviews.Count,
+                Last30DaysCount = reviews.Count(x => x.CreatedDate >= last30Days),
+
+                PendingCount = pending.Count,
+                OldestPendingDate = pending.Count == 0 ? null : pending.Min(x => x.CreatedDate),
+
+                RejectedCount = rejectedCount,
+                InactiveCount = inactiveCount,
+                HiddenCount = rejectedCount + inactiveCount,
+
+                PositiveCount = positiveCount,
+                PositiveRate = published.Count == 0 ? 0 : (int)Math.Round(positiveCount * 100.0 / published.Count)
+            };
         }
     }
 }

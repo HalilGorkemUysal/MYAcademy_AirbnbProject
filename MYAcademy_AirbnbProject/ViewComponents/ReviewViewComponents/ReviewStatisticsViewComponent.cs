@@ -11,12 +11,11 @@ namespace MYAcademy_AirbnbProject.ViewComponents.ReviewViewComponents
         {
             _reviewService = reviewService;
         }
+
         public async Task<IViewComponentResult> InvokeAsync()
         {
-            ViewBag.TotalReviewCount = await _reviewService.GetTotalReviewCountAsync();
-            ViewBag.AverageRating = await _reviewService.GetAverageRatingAsync();
-            ViewBag.Last30DaysReview = await _reviewService.GetLast30DaysReviewCountAsync();
-            return View();
+            var values = await _reviewService.GetReviewStatisticsAsync();
+            return View(values);
         }
     }
 }

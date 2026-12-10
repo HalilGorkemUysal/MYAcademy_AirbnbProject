@@ -78,3 +78,242 @@
         sortSel.addEventListener("change", sort);
     })();
 </script>
+
+
+<script>
+    (function () {
+        const list = document.getElementById("reviewList");
+        const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+        const modal = document.getElementById("statusModal");
+        const mIcon = document.getElementById("rvModalIcon");
+        const mTitle = document.getElementById("rvModalTitle");
+        const mText = document.getElementById("rvModalText");
+        const mQuote = document.getElementById("rvModalQuote");
+        const mCancel = document.getElementById("rvModalCancel");
+        const mConfirm = document.getElementById("rvModalConfirm");
+        const toast = document.getElementById("rvToast");
+
+        if (!list || !(tokenInput instanceof HTMLInputElement) || !(modal instanceof HTMLDialogElement) ||
+            !mIcon || !mTitle || !mText || !mQuote || !mCancel || !mConfirm || !toast) return;
+
+        const url = list.dataset.statusUrl || "";
+        const token = tokenInput.value;
+        const badgeClasses = ["b-ok", "b-wait", "b-cancel", "b-done"];
+
+        const icons = {
+            approve: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>',
+            reject: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg>'
+        };
+
+        // ----- Bildirim -----
+        let toastTimer = 0;
+        const showToast = function (message, isError) {
+            toast.textContent = message;
+            toast.classList.toggle("is-error", !!isError);
+            toast.classList.add("is-show");
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(function () { toast.classList.remove("is-show"); }, 2800);
+        };
+
+        // ----- Onay penceresi: true / false döndürür -----
+        const askConfirm = function (isApproved, rating, comment) {
+            return new Promise(function (resolve) {
+                modal.dataset.variant = isApproved ? "approve" : "reject";
+                mIcon.innerHTML = isApproved ? icons.approve : icons.reject;
+                mTitle.textContent = isApproved ? "Yorumu onayla" : "Yorumu reddet";
+                mText.textContent = isApproved
+                    ? rating + " yıldızlı bu yorum onaylanacak ve sitede yayınlanacak."
+                    : rating + " yıldızlı bu yorum reddedilecek ve sitede gösterilmeyecek.";
+                mQuote.textContent = comment;
+                mQuote.hidden = !comment;
+                mConfirm.textContent = isApproved ? "Evet, onayla" : "Evet, reddet";
+
+                const finish = function (result) {
+                    mConfirm.removeEventListener("click", onConfirm);
+                    mCancel.removeEventListener("click", onCancel);
+                    modal.removeEventListener("click", onBackdrop);
+                    modal.removeEventListener("cancel", onEsc);
+                    if (modal.open) modal.close();
+                    resolve(result);
+                };
+                const onConfirm = function () { finish(true); };
+                const onCancel = function () { finish(false); };
+                const onBackdrop = function (e) { if (e.target === modal) finish(false); };
+                const onEsc = function (e) { e.preventDefault(); finish(false); };
+
+                mConfirm.addEventListener("click", onConfirm);
+                mCancel.addEventListener("click", onCancel);
+                modal.addEventListener("click", onBackdrop);
+                modal.addEventListener("cancel", onEsc);
+
+                modal.showModal();
+                mCancel.focus();
+            });
+        };
+
+        const changeCount = function (id, delta) {
+            const el = document.getElementById(id);
+            if (!el) return 0;
+            const value = Math.max(0, (parseInt(el.textContent || "0", 10) || 0) + delta);
+            el.textContent = String(value);
+            return value;
+        };
+
+        // ----- Sekme sayaçlarını arama + puan filtresine göre yeniden say -----
+        const searchInput = document.getElementById("reviewSearch");
+        const ratingSelect = document.getElementById("ratingFilter");
+
+        const recountTabs = function () {
+            const q = searchInput instanceof HTMLInputElement ? searchInput.value.trim().toLocaleLowerCase("tr") : "";
+            const r = ratingSelect instanceof HTMLSelectElement ? ratingSelect.value : "";
+
+            let all = 0, approved = 0, pending = 0, rejected = 0;
+
+            list.querySelectorAll(".rl-item").forEach(function (el) {
+                if (!(el instanceof HTMLElement)) return;
+
+                const okSearch = !q || (el.dataset.search || "").toLocaleLowerCase("tr").includes(q);
+                const okRating = !r || el.dataset.rating === r;
+                if (!okSearch || !okRating) return;
+
+                all++;
+                if (el.dataset.tab === "approved") approved++;
+                else if (el.dataset.tab === "pending") pending++;
+                else if (el.dataset.tab === "rejected") rejected++;
+            });
+
+            const set = function (id, value) {
+                const node = document.getElementById(id);
+                if (node) node.textContent = String(value);
+            };
+
+            set("countAll", all);
+            set("countApproved", approved);
+            set("countPending", pending);
+            set("countRejected", rejected);
+            set("resultCount", all);
+
+            const pendingChip = document.getElementById("countPending");
+            if (pendingChip) pendingChip.classList.toggle("is-alert", pending > 0);
+        };
+
+        if (searchInput) searchInput.addEventListener("input", recountTabs);
+        if (ratingSelect) ratingSelect.addEventListener("change", recountTabs);
+
+        // ----- Yoruma tıklanınca önizleme penceresini aç -----
+        const preview = document.getElementById("previewModal");
+        const previewBody = document.getElementById("previewBody");
+
+        if (preview instanceof HTMLDialogElement && previewBody) {
+            list.addEventListener("click", async function (e) {
+                const target = e.target;
+                if (!(target instanceof Element)) return;
+                if (target.closest("a, button")) return;   // Onayla, Reddet, Devamını oku
+
+                const item = target.closest(".rl-item");
+                if (!(item instanceof HTMLElement) || !item.dataset.previewUrl) return;
+
+                previewBody.innerHTML = '<div class="rp-loading">Yükleniyor…</div>';
+                preview.showModal();
+
+                try {
+                    const res = await fetch(item.dataset.previewUrl);
+                    if (!res.ok) throw new Error(res.status === 404 ? "Yorum bulunamadı." : "Önizleme yüklenemedi.");
+                    previewBody.innerHTML = await res.text();
+                } catch (err) {
+                    previewBody.innerHTML = "";
+                    const msg = document.createElement("div");
+                    msg.className = "rp-loading";
+                    msg.textContent = err instanceof Error ? err.message : "Önizleme yüklenemedi.";
+                    previewBody.appendChild(msg);
+                }
+            });
+
+            // Kapat: X butonu veya karartılmış arka plan (ESC zaten çalışır)
+            preview.addEventListener("click", function (e) {
+                const t = e.target;
+                if (t === preview || (t instanceof Element && t.closest("[data-preview-close]"))) {
+                    preview.close();
+                }
+            });
+        }
+
+        // ----- Onayla / Reddet tıklaması -----
+        list.addEventListener("click", async function (e) {
+            const target = e.target;
+            if (!(target instanceof Element)) return;
+
+            const button = target.closest("button[data-status]");
+            if (!(button instanceof HTMLButtonElement)) return;
+
+            const id = button.dataset.reviewId;
+            const status = button.dataset.status;
+            if (!id || !status) return;
+
+            const isApproved = status === "Approved";
+            const item = button.closest(".rl-item");
+            const rating = item instanceof HTMLElement ? (item.dataset.rating || "") : "";
+            const textEl = item ? item.querySelector(".rl-text") : null;
+            const comment = textEl ? (textEl.textContent || "").trim() : "";
+
+            const ok = await askConfirm(isApproved, rating, comment);
+            if (!ok) return;
+
+            const actions = button.closest(".rl-actions");
+            const buttons = Array.from(actions ? actions.querySelectorAll("button") : [button]);
+            buttons.forEach(function (b) { b.disabled = true; });
+
+            const data = new FormData();
+            data.append("id", id);
+            data.append("status", status);
+            data.append("__RequestVerificationToken", token);
+
+            try {
+                const res = await fetch(url, { method: "POST", body: data });
+                const json = await res.json().catch(function () { return null; });
+                if (!res.ok || !json || !json.success) {
+                    throw new Error((json && json.message) || "Durum güncellenemedi. Sayfayı yenileyip tekrar deneyin.");
+                }
+
+                const info = isApproved
+                    ? { tab: "approved", badge: "b-ok", text: "Onaylandı" }
+                    : { tab: "rejected", badge: "b-cancel", text: "Reddedildi" };
+
+                // Yorum satırını güncelle
+                if (item instanceof HTMLElement) {
+                    item.dataset.tab = info.tab;
+                    item.classList.remove("is-pending");
+                    item.classList.toggle("is-hidden", info.tab === "rejected");
+
+                    const badge = item.querySelector("[data-status-badge]");
+                    if (badge) {
+                        badge.classList.remove(...badgeClasses);
+                        badge.classList.add(info.badge);
+                        badge.textContent = info.text;
+                    }
+                }
+
+                if (actions) actions.remove();
+
+                // Sekme sayaçlarını yeniden say (arama açıksa ona göre)
+                recountTabs();
+
+                // Başlıktaki "Onay Bekleyenler" butonu: filtreden bağımsız, toplam bekleyen sayısı
+                const pendingLeft = changeCount("pendingHeaderCount", -1);
+                if (pendingLeft === 0) {
+                    const headerBtn = document.getElementById("pendingHeaderBtn");
+                    if (headerBtn) headerBtn.remove();
+                }
+
+                // Aktif sekmeyi yeniden uygula
+                const activeTab = document.querySelector('.rl-tab[aria-selected="true"]');
+                if (activeTab instanceof HTMLElement) activeTab.click();
+
+                showToast(isApproved ? "Yorum onaylandı ve yayına alındı." : "Yorum reddedildi.", false);
+            } catch (err) {
+                showToast(err instanceof Error ? err.message : "Durum güncellenemedi.", true);
+                buttons.forEach(function (b) { b.disabled = false; });
+            }
+        });
+    })();
+</script>
