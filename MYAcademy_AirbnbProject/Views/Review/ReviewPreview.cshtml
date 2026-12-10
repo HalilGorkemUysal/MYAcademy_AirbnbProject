@@ -1,0 +1,101 @@
+﻿@using System.Globalization
+@using MYAcademy_AirbnbProject.Dtos.ReviewDtos
+@using MYAcademy_AirbnbProject.Entities
+@model ReviewPreviewDto
+@{
+    var tr = new CultureInfo("tr-TR");
+    var house = Model.House;
+    var r = Model.Review;
+    var rating = Math.Clamp(r.Rating, 0, 5);
+
+    var fullName = $"{r.FirstName} {r.LastName}".Trim();
+    if (string.IsNullOrWhiteSpace(fullName)) fullName = "Bilinmeyen kullanıcı";
+
+    var initials = ((string.IsNullOrWhiteSpace(r.FirstName) ? "" : r.FirstName.Trim()[..1]) +
+                    (string.IsNullOrWhiteSpace(r.LastName) ? "" : r.LastName.Trim()[..1])).ToUpper(tr);
+    if (string.IsNullOrEmpty(initials)) initials = "?";
+
+    var (statusText, statusClass) = r.Status switch
+    {
+        ReviewStatus.Approved => ("Onaylandı", "is-ok"),
+        ReviewStatus.Pending => ("Onay Bekliyor", "is-wait"),
+        ReviewStatus.Rejected => ("Reddedildi", "is-no"),
+        _ => ("—", "")
+    };
+
+    var location = string.Join(", ", new[] { house?.District, Model.CityName, Model.CountryName }
+        .Where(x => !string.IsNullOrWhiteSpace(x)));
+}
+
+<div class="rp">
+    <button type="button" class="rp-close" data-preview-close aria-label="Kapat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+
+    @if (house is null)
+    {
+        <div class="rp-missing">
+            <b>Konaklama bulunamadı</b>
+            Bu yorumun ait olduğu ilan silinmiş olabilir.
+        </div>
+    }
+    else
+    {
+        <div class="rp-house">
+            <div class="rp-img">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 4l8.5 6.5V20a1 1 0 01-1 1h-15a1 1 0 01-1-1z" /><path d="M9.5 21v-6h5v6" /></svg>
+                @if (!string.IsNullOrWhiteSpace(house.ImageUrl))
+                {
+                    <img src="@house.ImageUrl" alt="@house.Title" onerror="this.remove()" />
+                }
+                <span class="rp-cat">@Model.CategoryName</span>
+            </div>
+
+            <div class="rp-info">
+                <h3>@house.Title</h3>
+                @if (!string.IsNullOrWhiteSpace(location))
+                {
+                    <p class="rp-loc">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                        @location
+                    </p>
+                }
+                <ul class="rp-specs">
+                    <li><b>@house.GuestCapacity</b> misafir</li>
+                    <li><b>@house.BedroomCount</b> oda</li>
+                    <li><b>@house.BedCount</b> yatak</li>
+                    <li><b>@house.BathroomCount</b> banyo</li>
+                    <li><b>@house.SquareMeters</b> m²</li>
+                </ul>
+                <div class="rp-bottom">
+                    <span class="rp-price">₺@house.PricePerNight.ToString("N0", tr) <small>/ gece</small></span>
+                    <a class="rp-link" href="@Url.Action("HouseDetail", "House", new { id = house.HouseId })">
+                        İlan sayfasını aç
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="rp-review">
+        <div class="rp-review-head">
+            <span class="rp-avatar" aria-hidden="true">@initials</span>
+            <div>
+                <b>@fullName</b>
+                <time datetime="@r.CreatedDate.ToString("yyyy-MM-dd")">@r.CreatedDate.ToString("d MMMM yyyy, HH:mm", tr)</time>
+            </div>
+            <span class="rp-badge @statusClass">@statusText</span>
+        </div>
+
+        <div class="rp-stars" aria-label="5 üzerinden @rating puan">
+            @for (var i = 1; i <= 5; i++)
+            {
+                <svg class="@(i <= rating ? "on" : "off")" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>
+            }
+            <span>@rating,0</span>
+        </div>
+
+        <p class="rp-comment">@(string.IsNullOrWhiteSpace(r.Comment) ? "—" : r.Comment)</p>
+    </div>
+</div>

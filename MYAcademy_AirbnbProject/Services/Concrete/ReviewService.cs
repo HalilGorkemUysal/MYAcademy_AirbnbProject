@@ -105,6 +105,31 @@ namespace MYAcademy_AirbnbProject.Services.Concrete
             return values;
         }
 
+        public async Task<ResultReviewWithAppUsersDto?> GetReviewWithAppUserByIdAsync(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id) || !ObjectId.TryParse(id, out _))
+            {
+                return null;
+            }
+
+            var review = await _reviewCollection.Find(x => x.ReviewId == id).FirstOrDefaultAsync();
+            if (review is null)
+            {
+                return null;
+            }
+
+            var dto = _mapper.Map<ResultReviewWithAppUsersDto>(review);
+
+            if (ObjectId.TryParse(review.AppUserId, out _))
+            {
+                var user = await _appUserCollection.Find(x => x.AppUserId == review.AppUserId).FirstOrDefaultAsync();
+                dto.FirstName = user?.FirstName;
+                dto.LastName = user?.LastName;
+            }
+
+            return dto;
+        }
+
 
         public async Task<double> GetAverageRatingAsync()
         {

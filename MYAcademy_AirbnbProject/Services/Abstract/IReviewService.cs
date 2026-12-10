@@ -19,5 +19,7 @@ namespace MYAcademy_AirbnbProject.Services.Abstract
 
         Task<List<ResultReviewWithAppUsersDto>> GetHouseReviewsByHouseIdWithAppUsersAsync(string id);
 
+        Task<ResultReviewWithAppUsersDto?> GetReviewWithAppUserByIdAsync(string id);
+
     }
 }
