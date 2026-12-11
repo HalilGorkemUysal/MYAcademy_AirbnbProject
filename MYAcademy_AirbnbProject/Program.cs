@@ -1,6 +1,9 @@
+using Microsoft.AspNetCore.Localization;
+using MYAcademy_AirbnbProject;
 using MYAcademy_AirbnbProject.Services.Abstract;
 using MYAcademy_AirbnbProject.Services.Concrete;
 using MYAcademy_AirbnbProject.Settings;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,8 +21,24 @@ builder.Services.AddScoped<IReviewService,ReviewService>();
 builder.Services.AddScoped<IAppUserService,AppUserService>();
 builder.Services.AddScoped<IHouseService,HouseService>();
 
+// Localization
+builder.Services.AddLocalization(o => o.ResourcesPath = "Resources");
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(o =>
+    o.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResource)));
+
+var cultures = new[] { new CultureInfo("tr-TR"), new CultureInfo("en-US"), new CultureInfo("de-DE") };
+builder.Services.Configure<RequestLocalizationOptions>(o =>
+{
+    o.DefaultRequestCulture = new RequestCulture("tr-TR");
+    o.SupportedCultures = cultures;
+    o.SupportedUICultures = cultures;
+    o.RequestCultureProviders = new List<IRequestCultureProvider> { new CookieRequestCultureProvider() };
+});
+
+
 
 builder.Services.AddHttpClient();
 
@@ -34,6 +53,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRequestLocalization();
 app.UseRouting();
 
 app.UseAuthorization();

@@ -2,7 +2,7 @@
 @using MYAcademy_AirbnbProject.Dtos.ReviewDtos
 @model List<ResultCategoryScoreDto>
 @{
-    var tr = new CultureInfo("tr-TR");
+    var culture = CultureInfo.CurrentCulture;
     var cats = Model ?? new List<ResultCategoryScoreDto>();
 
     var lowest = ViewData["Lowest"] as ResultCategoryScoreDto;
@@ -10,13 +10,13 @@
 
 <article class="rl-panel">
     <div class="rl-panel-head">
-        <h2>Kategori Puanları</h2>
-        <span>5 üzerinden</span>
+        <h2>@L["Review.Cat.Title"]</h2>
+        <span>@L["Review.Cat.Sub"]</span>
     </div>
 
     @if (!cats.Any())
     {
-        <p class="rl-cat-foot" style="margin-top:8px">Henüz yayında yorumu olan kategori yok.</p>
+        <p class="rl-cat-foot" style="margin-top:8px">@L["Review.Cat.Empty"]</p>
     }
     else
     {
@@ -27,9 +27,9 @@
                 var width = (c.AverageRating / 5 * 100).ToString("0", CultureInfo.InvariantCulture);
 
                 <div class="rl-cat @(isLow ? "is-low" : "")"
-                     title="@c.ReviewCount yorum · @c.HouseCount konaklama">
+                     title="@L["Review.Cat.Tooltip", c.ReviewCount, c.HouseCount]">
                     <span>@c.CategoryName</span>
-                    <b>@c.AverageRating.ToString("0.0", tr)</b>
+                    <b>@c.AverageRating.ToString("0.0", culture)</b>
                     <span class="rl-bar"><i style="width:@width%"></i></span>
                 </div>
             }
@@ -38,7 +38,7 @@
         @if (lowest != null)
         {
             <p class="rl-cat-foot">
-                Gelişime en açık kategori: <b>@lowest.CategoryName</b> (@lowest.AverageRating.ToString("0.0", tr))
+                @L["Review.Cat.Lowest", lowest.CategoryName, lowest.AverageRating.ToString("0.0", culture)]
             </p>
         }
     }

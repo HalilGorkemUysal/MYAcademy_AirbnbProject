@@ -3,14 +3,16 @@
 @using MYAcademy_AirbnbProject.Entities
 @model List<ResultReviewDto>
 @{
-    ViewData["Title"] = "Değerlendirmeler";
+    ViewData["Title"] = L["Nav.Reviews"].Value;
     Layout = "~/Views/AdminLayout/Index.cshtml";
 
     // Model null gelirse sayfa patlamasın
     var reviews = (Model ?? new List<ResultReviewDto>())
                   .OrderByDescending(x => x.CreatedDate)
                   .ToList();
-    var tr = new CultureInfo("tr-TR");
+
+    // Seçili dile göre tarih/sayı biçimi (tr-TR / en-US / de-DE)
+    var culture = CultureInfo.CurrentCulture;
 
     // Sekme sayaçları (gerçek veriden)
     var approvedCount = reviews.Count(x => x.Status == ReviewStatus.Approved);
@@ -36,13 +38,13 @@
         _ => "b-done"
     };
 
-    // Rozette görünecek Türkçe metin
-    static string StatusText(ReviewStatus status) => status switch
+    // Rozet metninin resx anahtarı (metnin kendisi seçili dilden gelir)
+    static string StatusKey(ReviewStatus status) => status switch
     {
-        ReviewStatus.Approved => "Onaylandı",
-        ReviewStatus.Pending => "Onay Bekliyor",
-        ReviewStatus.Rejected => "Reddedildi",
-        _ => "—"
+        ReviewStatus.Approved => "Review.Status.Approved",
+        ReviewStatus.Pending => "Review.Status.Pending",
+        ReviewStatus.Rejected => "Review.Status.Rejected",
+        _ => "Review.Status.Unknown"
     };
 
     // Uzun Id'leri kısaltır: 665f1c2a9b3e4d0012ab34cd → …ab34cd
@@ -55,20 +57,20 @@
 <!-- ▼▼▼ Sayfa başlığı ▼▼▼ -->
 <section class="page-head">
     <div>
-        <h1>Değerlendirmeler</h1>
-        <p>Misafir yorumlarını inceleyin, onaylayın veya reddedin.</p>
+        <h1>@L["Nav.Reviews"]</h1>
+        <p>@L["Review.Subtitle"]</p>
     </div>
     <div class="page-actions">
         @if (pendingCount > 0)
         {
             <button type="button" class="btn btn-ghost" data-go-tab="pending" id="pendingHeaderBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
-                Onay Bekleyenler (<span id="pendingHeaderCount">@pendingCount</span>)
+                <span>@L["Review.PendingButton"] (<span id="pendingHeaderCount">@pendingCount</span>)</span>
             </button>
         }
         <a class="btn btn-accent" asp-action="CreateReview">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
-            Yeni Değerlendirme
+            @L["Review.New"]
         </a>
     </div>
 </section>
@@ -76,8 +78,8 @@
 <!-- ▼▼▼ Özet kartları ▼▼▼ -->
 @await Component.InvokeAsync("ReviewStatistics")
 
-<!-- Analiz panelleri-->
-<section class="rl-insights" aria-label="Puan analizi">
+<!-- Analiz panelleri -->
+<section class="rl-insights" aria-label="@L["Review.InsightsLabel"]">
 
     <!-- Puan dağılımı -->
     @await Component.InvokeAsync("ReviewRatingDistribution")
@@ -92,15 +94,15 @@
 <!-- ▼▼▼ Yorum listesi — Model'den gelir ▼▼▼ -->
 <section class="card" aria-labelledby="reviewListTitle">
     <div class="card-head">
-        <h2 id="reviewListTitle">Misafir Yorumları <span class="count-chip" id="resultCount">@reviews.Count</span></h2>
-        <span class="meta" id="sortMeta">En yeni yorumlar üstte</span>
+        <h2 id="reviewListTitle">@L["Review.ListTitle"] <span class="count-chip" id="resultCount">@reviews.Count</span></h2>
+        <span class="meta" id="sortMeta">@L["Review.SortMeta"]</span>
     </div>
 
-    <div class="rl-tabs" role="tablist" aria-label="Değerlendirme durumu">
-        <button type="button" class="rl-tab" role="tab" data-tab="all" aria-selected="true">Tümü <span class="count-chip" id="countAll">@reviews.Count</span></button>
-        <button type="button" class="rl-tab" role="tab" data-tab="approved" aria-selected="false">Onaylanan <span class="count-chip" id="countApproved">@approvedCount</span></button>
-        <button type="button" class="rl-tab" role="tab" data-tab="pending" aria-selected="false">Onay Bekleyen <span class="count-chip @(pendingCount > 0 ? "is-alert" : "")" id="countPending">@pendingCount</span></button>
-        <button type="button" class="rl-tab" role="tab" data-tab="rejected" aria-selected="false">Reddedilen <span class="count-chip" id="countRejected">@rejectedCount</span></button>
+    <div class="rl-tabs" role="tablist" aria-label="@L["Review.TabsLabel"]">
+        <button type="button" class="rl-tab" role="tab" data-tab="all" aria-selected="true">@L["Review.Tab.All"] <span class="count-chip" id="countAll">@reviews.Count</span></button>
+        <button type="button" class="rl-tab" role="tab" data-tab="approved" aria-selected="false">@L["Review.Tab.Approved"] <span class="count-chip" id="countApproved">@approvedCount</span></button>
+        <button type="button" class="rl-tab" role="tab" data-tab="pending" aria-selected="false">@L["Review.Tab.Pending"] <span class="count-chip @(pendingCount > 0 ? "is-alert" : "")" id="countPending">@pendingCount</span></button>
+        <button type="button" class="rl-tab" role="tab" data-tab="rejected" aria-selected="false">@L["Review.Tab.Rejected"] <span class="count-chip" id="countRejected">@rejectedCount</span></button>
     </div>
 
     @if (reviews.Any())
@@ -108,31 +110,30 @@
         <div class="rl-tools">
             <label class="rl-search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></svg>
-                <input type="search" id="reviewSearch" placeholder="Yorum, konaklama Id veya kullanıcı Id ara…" aria-label="Yorumlarda ara" autocomplete="off" />
+                <input type="search" id="reviewSearch" data-page-search placeholder="@L["Review.SearchPlaceholder"]" aria-label="@L["Review.SearchLabel"]" autocomplete="off" />
             </label>
-            <select class="rl-select" id="ratingFilter" aria-label="Puana göre filtrele">
-                <option value="">Tüm puanlar</option>
-                <option value="5">5 yıldız</option>
-                <option value="4">4 yıldız</option>
-                <option value="3">3 yıldız</option>
-                <option value="2">2 yıldız</option>
-                <option value="1">1 yıldız</option>
+            <select class="rl-select" id="ratingFilter" aria-label="@L["Review.RatingFilterLabel"]">
+                <option value="">@L["Review.AllRatings"]</option>
+                @for (var s = 5; s >= 1; s--)
+                {
+                    <option value="@s">@(s == 1 ? L["Review.Star1"] : L["Review.StarsN", s])</option>
+                }
             </select>
-            <select class="rl-select" id="sortSelect" aria-label="Sıralama">
-                <option value="newest">En yeni</option>
-                <option value="oldest">En eski</option>
-                <option value="high">En yüksek puan</option>
-                <option value="low">En düşük puan</option>
+            <select class="rl-select" id="sortSelect" aria-label="@L["Review.SortLabel"]">
+                <option value="newest">@L["Review.Sort.Newest"]</option>
+                <option value="oldest">@L["Review.Sort.Oldest"]</option>
+                <option value="high">@L["Review.Sort.High"]</option>
+                <option value="low">@L["Review.Sort.Low"]</option>
             </select>
-            <span class="rl-meta" id="visibleMeta"><b>@reviews.Count</b> yorum gösteriliyor</span>
+            <span class="rl-meta" id="visibleMeta">@L["Review.VisibleMeta", reviews.Count]</span>
         </div>
     }
 
     @if (!reviews.Any())
     {
         <div class="rl-empty">
-            <b>Henüz değerlendirme yok</b>
-            Misafirler yorum bıraktığında burada listelenir. <a asp-action="CreateReview">İlk değerlendirmeyi ekleyin</a>.
+            <b>@L["Review.Empty.Title"]</b>
+            @L["Review.Empty.Text"] <a asp-action="CreateReview">@L["Review.Empty.Link"]</a>.
         </div>
     }
     else
@@ -149,7 +150,7 @@
                     data-preview-url="@Url.Action("ReviewPreview", "Review", new { id = item.ReviewId })"
                     data-tab="@tab"
                     data-rating="@rating"
-                    data-date="@item.CreatedDate.ToString("yyyy-MM-ddTHH:mm:ss")"
+                    data-date="@item.CreatedDate.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)"
                     data-search="@($"{item.Comment} {item.HouseId} {item.AppUserId} {item.ReviewId}")">
 
                     <span class="rl-avatar" aria-hidden="true">
@@ -159,37 +160,37 @@
                     <div>
                         <div class="rl-head">
                             <div class="rl-who">
-                                <b>Kullanıcı <code class="rl-id" title="@item.AppUserId">@ShortId(item.AppUserId)</code></b>
-                                <small>Konaklama <code class="rl-id" title="@item.HouseId">@ShortId(item.HouseId)</code></small>
+                                <b>@L["Review.User"] <code class="rl-id" title="@item.AppUserId">@ShortId(item.AppUserId)</code></b>
+                                <small>@L["Review.House"] <code class="rl-id" title="@item.HouseId">@ShortId(item.HouseId)</code></small>
                             </div>
                             <div class="rl-side">
-                                <span class="rl-time" title="@item.CreatedDate.ToString("dd.MM.yyyy HH:mm", tr)">@item.CreatedDate.ToString("d MMM yyyy", tr)</span>
-                                <span class="badge @BadgeOf(item.Status)" data-status-badge>@StatusText(item.Status)</span>
+                                <span class="rl-time" title="@item.CreatedDate.ToString("g", culture)">@item.CreatedDate.ToString("d MMM yyyy", culture)</span>
+                                <span class="badge @BadgeOf(item.Status)" data-status-badge>@L[StatusKey(item.Status)]</span>
                                 @if (item.IsActive)
                                 {
-                                    <span class="rl-chip is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></svg>Yayında</span>
+                                    <span class="rl-chip is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></svg>@L["Review.Visible"]</span>
                                 }
                                 else
                                 {
-                                    <span class="rl-chip is-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-2.6 3.4M6.5 7.5C3.9 9.3 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2" /></svg>Gizli</span>
+                                    <span class="rl-chip is-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-2.6 3.4M6.5 7.5C3.9 9.3 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.2-.5 4.5-1.2" /></svg>@L["Review.Hidden"]</span>
                                 }
                             </div>
                         </div>
 
                         <div class="rl-main">
                             <div class="rl-rating">
-                                <span class="rl-stars" aria-label="5 üzerinden @rating puan">
+                                <span class="rl-stars" aria-label="@L["Review.StarsAria", rating]">
                                     @for (var i = 1; i <= 5; i++)
                                     {
                                         <svg class="@(i <= rating ? "on" : "off")" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>
                                     }
                                 </span>
-                                <span class="num @(rating <= 2 ? "is-low" : "")">@rating,0</span>
+                                <span class="num @(rating <= 2 ? "is-low" : "")">@(((double)rating).ToString("0.0", culture))</span>
                             </div>
                             <p class="rl-text @(isLong ? "is-clamped" : "")">@(string.IsNullOrWhiteSpace(item.Comment) ? "—" : item.Comment)</p>
                             @if (isLong)
                             {
-                                <button type="button" class="rl-more" data-more aria-expanded="false">Devamını oku</button>
+                                <button type="button" class="rl-more" data-more aria-expanded="false">@L["Review.ReadMore"]</button>
                             }
                         </div>
 
@@ -198,11 +199,11 @@
                             <div class="rl-actions">
                                 <button type="button" class="rl-btn" data-review-id="@item.ReviewId" data-status="Approved">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                                    Onayla
+                                    @L["Review.Approve"]
                                 </button>
                                 <button type="button" class="rl-btn is-danger" data-review-id="@item.ReviewId" data-status="Rejected">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                                    Reddet
+                                    @L["Review.Reject"]
                                 </button>
                             </div>
                         }
@@ -212,12 +213,12 @@
         </ul>
 
         <div class="rl-empty" id="noMatch" hidden>
-            <b>Eşleşen değerlendirme bulunamadı</b>
-            Arama, puan veya sekme seçimini değiştirerek tekrar deneyin.
+            <b>@L["Review.NoMatch.Title"]</b>
+            @L["Review.NoMatch.Text"]
         </div>
     }
 
-    <div class="rl-foot">Toplam <b>@reviews.Count</b> değerlendirme</div>
+    <div class="rl-foot">@L["Review.Footer", reviews.Count]</div>
 </section>
 
 <!-- ▼▼▼ Onay penceresi ▼▼▼ -->
@@ -228,7 +229,7 @@
         <p class="rv-modal-text" id="rvModalText"></p>
         <blockquote class="rv-modal-quote" id="rvModalQuote"></blockquote>
         <div class="rv-modal-foot">
-            <button type="button" class="btn btn-ghost" id="rvModalCancel">Vazgeç</button>
+            <button type="button" class="btn btn-ghost" id="rvModalCancel">@L["Common.Cancel"]</button>
             <button type="button" class="btn rv-modal-confirm" id="rvModalConfirm"></button>
         </div>
     </div>
@@ -237,11 +238,8 @@
 <div class="rv-toast" id="rvToast" role="status" aria-live="polite"></div>
 
 <!-- ▼▼▼ Yorum önizleme penceresi ▼▼▼ -->
-<dialog class="rp-modal" id="previewModal" aria-label="Yorum önizleme">
+<dialog class="rp-modal" id="previewModal" aria-label="@L["Review.PreviewLabel"]">
     <div id="previewBody"></div>
 </dialog>
 
-
 @await Component.InvokeAsync("ReviewScript")
-
-

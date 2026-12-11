@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.QuickSearch" xml:space="preserve">
+    <value>Hızlı ara…</value>
+  </data>
+  <data name="Language.Label" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Nav.Calendar" xml:space="preserve">
+    <value>Takvim Görünümü</value>
+  </data>
+  <data name="Nav.Cancellations" xml:space="preserve">
+    <value>İptal Talepleri</value>
+  </data>
+  <data name="Nav.Cities" xml:space="preserve">
+    <value>Bölgeler</value>
+  </data>
+  <data name="Nav.Customers" xml:space="preserve">
+    <value>Müşteriler</value>
+  </data>
+  <data name="Nav.Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav.Houses" xml:space="preserve">
+    <value>Konaklamalar</value>
+  </data>
+  <data name="Nav.Logout" xml:space="preserve">
+    <value>Çıkış Yap</value>
+  </data>
+  <data name="Nav.Reservations" xml:space="preserve">
+    <value>Rezervasyon Listesi</value>
+  </data>
+  <data name="Nav.Reviews" xml:space="preserve">
+    <value>Değerlendirmeler </value>
+  </data>
+  <data name="Nav.Section.Customers" xml:space="preserve">
+    <value>MÜŞTERİ YÖNETİMİ</value>
+  </data>
+  <data name="Nav.Section.General" xml:space="preserve">
+    <value>GENEL</value>
+  </data>
+  <data name="Nav.Section.Reservations" xml:space="preserve">
+    <value>REZERVASYON YÖNETİMİ</value>
+  </data>
+  <data name="Nav.Section.Stays" xml:space="preserve">
+    <value>KONAKLAMA YÖNETİMİ</value>
+  </data>
+  <data name="Nav.Section.System" xml:space="preserve">
+    <value>SİSTEM</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+
+	<data name="Nav.ToggleMenu" xml:space="preserve"><value>Menüyü daralt</value></data>
+	<data name="Nav.Breadcrumb" xml:space="preserve"><value>Sayfa konumu</value></data>
+	<data name="Nav.AdminPanel" xml:space="preserve"><value>Yönetim Paneli</value></data>
+	<data name="Common.SearchLabel" xml:space="preserve"><value>Panelde ara</value></data>
+	<data name="Nav.Notifications" xml:space="preserve"><value>Bildirimler ({0} bekleyen rezervasyon)</value></data>
+	<data name="Nav.Account" xml:space="preserve"><value>Hesap: {0}</value></data>
+	<data name="Nav.Role.Admin" xml:space="preserve"><value>Sistem Yöneticisi</value></data>
+
+	<data name="Nav.MainMenu" xml:space="preserve"><value>Yönetim menüsü</value></data>
+
+	<data name="Js.Common.Error" xml:space="preserve"><value>Bir hata oluştu. Lütfen tekrar deneyin.</value></data>
+	<data name="Js.Common.NotFound" xml:space="preserve"><value>Kayıt bulunamadı.</value></data>
+	<data name="Js.Common.Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+	<data name="Js.Common.Processing" xml:space="preserve"><value>İşleniyor…</value></data>
+	<data name="Js.Common.Soon" xml:space="preserve"><value>Bu bölüm yakında kullanıma açılacak.</value></data>
+
+	<data name="Js.Layout.ExpandMenu" xml:space="preserve"><value>Menüyü genişlet</value></data>
+	<data name="Js.Layout.CollapseMenu" xml:space="preserve"><value>Menüyü daralt</value></data>
+	<data name="Js.Layout.OpenMenu" xml:space="preserve"><value>Menüyü aç</value></data>
+	<data name="Js.Layout.CloseMenu" xml:space="preserve"><value>Menüyü kapat</value></data>
+	<data name="Js.Layout.SoonPage" xml:space="preserve"><value>{0} ekranı henüz hazırlanmadı.</value></data>
+	<data name="Js.Layout.LogoutSoon" xml:space="preserve"><value>Oturum yönetimi henüz eklenmedi.</value></data>
+	<data name="Js.Layout.PendingNotif" xml:space="preserve"><value>Onay bekleyen {0} rezervasyon var.</value></data>
+	<data name="Js.Layout.NoNotif" xml:space="preserve"><value>Yeni bildiriminiz yok.</value></data>
+
+	<data name="Common.Cancel" xml:space="preserve"><value>Vazgeç</value></data>
+	<data name="Review.Subtitle" xml:space="preserve"><value>Misafir yorumlarını inceleyin, onaylayın veya reddedin.</value></data>
+	<data name="Review.PendingButton" xml:space="preserve"><value>Onay Bekleyenler</value></data>
+	<data name="Review.New" xml:space="preserve"><value>Yeni Değerlendirme</value></data>
+	<data name="Review.InsightsLabel" xml:space="preserve"><value>Puan analizi</value></data>
+	<data name="Review.ListTitle" xml:space="preserve"><value>Misafir Yorumları</value></data>
+	<data name="Review.SortMeta" xml:space="preserve"><value>En yeni yorumlar üstte</value></data>
+	<data name="Review.TabsLabel" xml:space="preserve"><value>Değerlendirme durumu</value></data>
+	<data name="Review.Tab.All" xml:space="preserve"><value>Tümü</value></data>
+	<data name="Review.Tab.Approved" xml:space="preserve"><value>Onaylanan</value></data>
+	<data name="Review.Tab.Pending" xml:space="preserve"><value>Onay Bekleyen</value></data>
+	<data name="Review.Tab.Rejected" xml:space="preserve"><value>Reddedilen</value></data>
+	<data name="Review.SearchPlaceholder" xml:space="preserve"><value>Yorum, konaklama Id veya kullanıcı Id ara…</value></data>
+	<data name="Review.SearchLabel" xml:space="preserve"><value>Yorumlarda ara</value></data>
+	<data name="Review.RatingFilterLabel" xml:space="preserve"><value>Puana göre filtrele</value></data>
+	<data name="Review.AllRatings" xml:space="preserve"><value>Tüm puanlar</value></data>
+	<data name="Review.Star1" xml:space="preserve"><value>1 yıldız</value></data>
+	<data name="Review.StarsN" xml:space="preserve"><value>{0} yıldız</value></data>
+	<data name="Review.SortLabel" xml:space="preserve"><value>Sıralama</value></data>
+	<data name="Review.Sort.Newest" xml:space="preserve"><value>En yeni</value></data>
+	<data name="Review.Sort.Oldest" xml:space="preserve"><value>En eski</value></data>
+	<data name="Review.Sort.High" xml:space="preserve"><value>En yüksek puan</value></data>
+	<data name="Review.Sort.Low" xml:space="preserve"><value>En düşük puan</value></data>
+	<data name="Review.VisibleMeta" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; yorum gösteriliyor</value></data>
+	<data name="Review.Empty.Title" xml:space="preserve"><value>Henüz değerlendirme yok</value></data>
+	<data name="Review.Empty.Text" xml:space="preserve"><value>Misafirler yorum bıraktığında burada listelenir.</value></data>
+	<data name="Review.Empty.Link" xml:space="preserve"><value>İlk değerlendirmeyi ekleyin</value></data>
+	<data name="Review.User" xml:space="preserve"><value>Kullanıcı</value></data>
+	<data name="Review.House" xml:space="preserve"><value>Konaklama</value></data>
+	<data name="Review.Status.Approved" xml:space="preserve"><value>Onaylandı</value></data>
+	<data name="Review.Status.Pending" xml:space="preserve"><value>Onay Bekliyor</value></data>
+	<data name="Review.Status.Rejected" xml:space="preserve"><value>Reddedildi</value></data>
+	<data name="Review.Status.Unknown" xml:space="preserve"><value>—</value></data>
+	<data name="Review.Visible" xml:space="preserve"><value>Yayında</value></data>
+	<data name="Review.Hidden" xml:space="preserve"><value>Gizli</value></data>
+	<data name="Review.StarsAria" xml:space="preserve"><value>5 üzerinden {0} puan</value></data>
+	<data name="Review.ReadMore" xml:space="preserve"><value>Devamını oku</value></data>
+	<data name="Review.Approve" xml:space="preserve"><value>Onayla</value></data>
+	<data name="Review.Reject" xml:space="preserve"><value>Reddet</value></data>
+	<data name="Review.NoMatch.Title" xml:space="preserve"><value>Eşleşen değerlendirme bulunamadı</value></data>
+	<data name="Review.NoMatch.Text" xml:space="preserve"><value>Arama, puan veya sekme seçimini değiştirerek tekrar deneyin.</value></data>
+	<data name="Review.Footer" xml:space="preserve"><value>Toplam &lt;b&gt;{0}&lt;/b&gt; değerlendirme</value></data>
+	<data name="Review.PreviewLabel" xml:space="preserve"><value>Yorum önizleme</value></data>
+
+	<data name="Js.Common.Loading" xml:space="preserve"><value>Yükleniyor…</value></data>
+	<data name="Js.Review.ReadMore" xml:space="preserve"><value>Devamını oku</value></data>
+	<data name="Js.Review.ShowLess" xml:space="preserve"><value>Daha az göster</value></data>
+	<data name="Js.Review.VisibleMeta" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; yorum gösteriliyor</value></data>
+	<data name="Js.Review.Sort.Newest" xml:space="preserve"><value>En yeni yorumlar üstte</value></data>
+	<data name="Js.Review.Sort.Oldest" xml:space="preserve"><value>En eski yorumlar üstte</value></data>
+	<data name="Js.Review.Sort.High" xml:space="preserve"><value>En yüksek puanlı yorumlar üstte</value></data>
+	<data name="Js.Review.Sort.Low" xml:space="preserve"><value>En düşük puanlı yorumlar üstte</value></data>
+	<data name="Js.Review.Approve.Title" xml:space="preserve"><value>Yorumu onayla</value></data>
+	<data name="Js.Review.Reject.Title" xml:space="preserve"><value>Yorumu reddet</value></data>
+	<data name="Js.Review.Approve.Text" xml:space="preserve"><value>{0} yıldızlı bu yorum onaylanacak ve sitede yayınlanacak.</value></data>
+	<data name="Js.Review.Reject.Text" xml:space="preserve"><value>{0} yıldızlı bu yorum reddedilecek ve sitede gösterilmeyecek.</value></data>
+	<data name="Js.Review.Approve.Confirm" xml:space="preserve"><value>Evet, onayla</value></data>
+	<data name="Js.Review.Reject.Confirm" xml:space="preserve"><value>Evet, reddet</value></data>
+	<data name="Js.Review.Status.Approved" xml:space="preserve"><value>Onaylandı</value></data>
+	<data name="Js.Review.Status.Rejected" xml:space="preserve"><value>Reddedildi</value></data>
+	<data name="Js.Review.Approved.Toast" xml:space="preserve"><value>Yorum onaylandı ve yayına alındı.</value></data>
+	<data name="Js.Review.Rejected.Toast" xml:space="preserve"><value>Yorum reddedildi.</value></data>
+	<data name="Js.Review.StatusFailed" xml:space="preserve"><value>Durum güncellenemedi. Sayfayı yenileyip tekrar deneyin.</value></data>
+	<data name="Js.Review.Preview.NotFound" xml:space="preserve"><value>Yorum bulunamadı.</value></data>
+	<data name="Js.Review.Preview.Failed" xml:space="preserve"><value>Önizleme yüklenemedi.</value></data>
+
+	<data name="Time.Today" xml:space="preserve"><value>bugün</value></data>
+	<data name="Time.Yesterday" xml:space="preserve"><value>dün</value></data>
+	<data name="Time.DaysAgo" xml:space="preserve"><value>{0} gün önce</value></data>
+	<data name="Time.WeekAgo" xml:space="preserve"><value>1 hafta önce</value></data>
+	<data name="Time.WeeksAgo" xml:space="preserve"><value>{0} hafta önce</value></data>
+	<data name="Time.MonthAgo" xml:space="preserve"><value>1 ay önce</value></data>
+	<data name="Time.MonthsAgo" xml:space="preserve"><value>{0} ay önce</value></data>
+	<data name="Time.YearAgo" xml:space="preserve"><value>1 yıl önce</value></data>
+	<data name="Time.YearsAgo" xml:space="preserve"><value>{0} yıl önce</value></data>
+	<data name="Review.Stats.Label" xml:space="preserve"><value>Değerlendirme özeti</value></data>
+	<data name="Review.Stats.Average" xml:space="preserve"><value>Ortalama Puan</value></data>
+	<data name="Review.Stats.AverageNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; yayındaki yorumdan</value></data>
+	<data name="Review.Stats.Total" xml:space="preserve"><value>Toplam Değerlendirme</value></data>
+	<data name="Review.Stats.TotalNote" xml:space="preserve"><value>Son 30 günde &lt;b&gt;{0}&lt;/b&gt; yeni yorum</value></data>
+	<data name="Review.Stats.Pending" xml:space="preserve"><value>Onay Bekleyen</value></data>
+	<data name="Review.Stats.OldestPending" xml:space="preserve"><value>En eskisi &lt;b&gt;{0}&lt;/b&gt;</value></data>
+	<data name="Review.Stats.NoPending" xml:space="preserve"><value>Bekleyen yorum yok</value></data>
+	<data name="Review.Stats.Hidden" xml:space="preserve"><value>Gizlenen</value></data>
+	<data name="Review.Stats.RejectedNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; reddedildi</value></data>
+	<data name="Review.Stats.InactiveNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; pasif</value></data>
+	<data name="Review.Stats.Positive" xml:space="preserve"><value>Olumlu Oran</value></data>
+	<data name="Review.Stats.PositiveNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; yorum 4 ve üzeri puanlı</value></data>
+	<data name="Common.Review1" xml:space="preserve"><value>1 yorum</value></data>
+	<data name="Common.ReviewsN" xml:space="preserve"><value>{0} yorum</value></data>
+	<data name="Review.Dist.Title" xml:space="preserve"><value>Puan Dağılımı</value></data>
+	<data name="Review.Dist.Sub" xml:space="preserve"><value>Yayındaki yorumlar</value></data>
+	<data name="Review.Dist.Empty" xml:space="preserve"><value>Henüz yayında yorum yok</value></data>
+	<data name="Review.Dist.TotalNote" xml:space="preserve"><value>{0} yayındaki değerlendirme</value></data>
+	<data name="Review.Cat.Title" xml:space="preserve"><value>Kategori Puanları</value></data>
+	<data name="Review.Cat.Sub" xml:space="preserve"><value>5 üzerinden</value></data>
+	<data name="Review.Cat.Empty" xml:space="preserve"><value>Henüz yayında yorumu olan kategori yok.</value></data>
+	<data name="Review.Cat.Tooltip" xml:space="preserve"><value>{0} yorum · {1} konaklama</value></data>
+	<data name="Review.Cat.Lowest" xml:space="preserve"><value>Gelişime en açık kategori: &lt;b&gt;{0}&lt;/b&gt; ({1})</value></data>
+	<data name="Review.Cat.Uncategorized" xml:space="preserve"><value>Kategorisiz</value></data>
+	<data name="Review.Top.Title" xml:space="preserve"><value>En Beğenilen Konaklamalar</value></data>
+	<data name="Review.Top.Sub" xml:space="preserve"><value>Ortalama puan</value></data>
+	<data name="Review.Top.Empty" xml:space="preserve"><value>Henüz yayında yorumu olan konaklama yok.</value></data>
+
+	<data name="Common.Close" xml:space="preserve"><value>Kapat</value></data>
+	<data name="House.PerNight" xml:space="preserve"><value>/ gece</value></data>
+	<data name="House.Spec.Guests1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; misafir</value></data>
+	<data name="House.Spec.GuestsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; misafir</value></data>
+	<data name="House.Spec.Bedrooms1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; oda</value></data>
+	<data name="House.Spec.BedroomsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; oda</value></data>
+	<data name="House.Spec.Beds1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; yatak</value></data>
+	<data name="House.Spec.BedsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; yatak</value></data>
+	<data name="House.Spec.Baths1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; banyo</value></data>
+	<data name="House.Spec.BathsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; banyo</value></data>
+	<data name="Review.Preview.UnknownUser" xml:space="preserve"><value>Bilinmeyen kullanıcı</value></data>
+	<data name="Review.Preview.HouseMissing.Title" xml:space="preserve"><value>Konaklama bulunamadı</value></data>
+	<data name="Review.Preview.HouseMissing.Text" xml:space="preserve"><value>Bu yorumun ait olduğu ilan silinmiş olabilir.</value></data>
+	<data name="Review.Preview.OpenListing" xml:space="preserve"><value>İlan sayfasını aç</value></data>
+</root>

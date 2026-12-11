@@ -1,0 +1,19 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> SL
+@{
+    // Sadece "Js." ile başlayan anahtarları tarayıcıya gönderiyoruz
+    var jsStrings = SL.GetAllStrings(includeParentCultures: true)
+        .Where(s => s.Name.StartsWith("Js."))
+        .GroupBy(s => s.Name)
+        .ToDictionary(g => g.Key, g => g.First().Value);
+}
+<script>
+    window.i18n = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(jsStrings));
+    window.t = function (key) {
+        let text = window.i18n[key] ?? key;
+        for (let i = 1; i < arguments.length; i++) {
+            text = text.replace("{" + (i - 1) + "}", arguments[i]);
+        }
+        return text;
+    };
+</script>

@@ -1,17 +1,10 @@
 ﻿<script>
-    // Sil butonları: silmeden önce onay iste
-    document.querySelectorAll("[data-confirm]").forEach(function (a) {
-        a.addEventListener("click", function (e) {
-            if (!confirm("Bu değerlendirme kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?")) e.preventDefault();
-        });
-    });
-
     // "Devamını oku" — uzun yorumları aç/kapat
     document.querySelectorAll("[data-more]").forEach(function (btn) {
         btn.addEventListener("click", function () {
             var text = btn.previousElementSibling;
             var open = text.classList.toggle("is-clamped") === false;
-            btn.textContent = open ? "Daha az göster" : "Devamını oku";
+            btn.textContent = open ? t("Js.Review.ShowLess") : t("Js.Review.ReadMore");
             btn.setAttribute("aria-expanded", open);
         });
     });
@@ -30,8 +23,14 @@
         var sortMeta = document.getElementById("sortMeta");
         var items = Array.prototype.slice.call(list.querySelectorAll(".rl-item"));
         var activeTab = "all";
+        // Yorumlar Türkçe yazıldığı için arama tr kurallarıyla küçük harfe çevrilir (İ/ı doğru eşleşsin)
         var norm = function (s) { return (s || "").toLocaleLowerCase("tr-TR").trim(); };
-        var sortLabels = { newest: "En yeni yorumlar üstte", oldest: "En eski yorumlar üstte", high: "En yüksek puanlı yorumlar üstte", low: "En düşük puanlı yorumlar üstte" };
+        var sortLabels = {
+            newest: t("Js.Review.Sort.Newest"),
+            oldest: t("Js.Review.Sort.Oldest"),
+            high: t("Js.Review.Sort.High"),
+            low: t("Js.Review.Sort.Low")
+        };
 
         function apply() {
             var q = norm(search.value), r = ratingSel.value, visible = 0;
@@ -43,7 +42,7 @@
                 if (show) visible++;
             });
             noMatch.hidden = visible !== 0;
-            meta.innerHTML = "<b>" + visible + "</b> yorum gösteriliyor";
+            meta.innerHTML = t("Js.Review.VisibleMeta", visible);
         }
 
         function sort() {
@@ -62,11 +61,11 @@
 
         function setTab(name) {
             activeTab = name;
-            tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-tab") === name); });
+            tabs.forEach(function (tab) { tab.setAttribute("aria-selected", tab.getAttribute("data-tab") === name); });
             apply();
         }
 
-        tabs.forEach(function (t) { t.addEventListener("click", function () { setTab(t.getAttribute("data-tab")); }); });
+        tabs.forEach(function (tab) { tab.addEventListener("click", function () { setTab(tab.getAttribute("data-tab")); }); });
         document.querySelectorAll("[data-go-tab]").forEach(function (b) {
             b.addEventListener("click", function () {
                 setTab(b.getAttribute("data-go-tab"));
@@ -120,13 +119,13 @@
             return new Promise(function (resolve) {
                 modal.dataset.variant = isApproved ? "approve" : "reject";
                 mIcon.innerHTML = isApproved ? icons.approve : icons.reject;
-                mTitle.textContent = isApproved ? "Yorumu onayla" : "Yorumu reddet";
+                mTitle.textContent = isApproved ? t("Js.Review.Approve.Title") : t("Js.Review.Reject.Title");
                 mText.textContent = isApproved
-                    ? rating + " yıldızlı bu yorum onaylanacak ve sitede yayınlanacak."
-                    : rating + " yıldızlı bu yorum reddedilecek ve sitede gösterilmeyecek.";
+                    ? t("Js.Review.Approve.Text", rating)
+                    : t("Js.Review.Reject.Text", rating);
                 mQuote.textContent = comment;
                 mQuote.hidden = !comment;
-                mConfirm.textContent = isApproved ? "Evet, onayla" : "Evet, reddet";
+                mConfirm.textContent = isApproved ? t("Js.Review.Approve.Confirm") : t("Js.Review.Reject.Confirm");
 
                 const finish = function (result) {
                     mConfirm.removeEventListener("click", onConfirm);
@@ -213,26 +212,30 @@
                 const item = target.closest(".rl-item");
                 if (!(item instanceof HTMLElement) || !item.dataset.previewUrl) return;
 
-                previewBody.innerHTML = '<div class="rp-loading">Yükleniyor…</div>';
+                previewBody.innerHTML = "";
+                const loading = document.createElement("div");
+                loading.className = "rp-loading";
+                loading.textContent = t("Js.Common.Loading");
+                previewBody.appendChild(loading);
                 preview.showModal();
 
                 try {
                     const res = await fetch(item.dataset.previewUrl);
-                    if (!res.ok) throw new Error(res.status === 404 ? "Yorum bulunamadı." : "Önizleme yüklenemedi.");
+                    if (!res.ok) throw new Error(res.status === 404 ? t("Js.Review.Preview.NotFound") : t("Js.Review.Preview.Failed"));
                     previewBody.innerHTML = await res.text();
                 } catch (err) {
                     previewBody.innerHTML = "";
                     const msg = document.createElement("div");
                     msg.className = "rp-loading";
-                    msg.textContent = err instanceof Error ? err.message : "Önizleme yüklenemedi.";
+                    msg.textContent = err instanceof Error ? err.message : t("Js.Review.Preview.Failed");
                     previewBody.appendChild(msg);
                 }
             });
 
             // Kapat: X butonu veya karartılmış arka plan (ESC zaten çalışır)
             preview.addEventListener("click", function (e) {
-                const t = e.target;
-                if (t === preview || (t instanceof Element && t.closest("[data-preview-close]"))) {
+                const target = e.target;
+                if (target === preview || (target instanceof Element && target.closest("[data-preview-close]"))) {
                     preview.close();
                 }
             });
@@ -271,13 +274,12 @@
             try {
                 const res = await fetch(url, { method: "POST", body: data });
                 const json = await res.json().catch(function () { return null; });
-                if (!res.ok || !json || !json.success) {
-                    throw new Error((json && json.message) || "Durum güncellenemedi. Sayfayı yenileyip tekrar deneyin.");
-                }
+                // Sunucu mesajı Türkçe olabilir; kullanıcıya her zaman seçili dildeki mesaj gösterilir
+                if (!res.ok || !json || !json.success) throw new Error(t("Js.Review.StatusFailed"));
 
                 const info = isApproved
-                    ? { tab: "approved", badge: "b-ok", text: "Onaylandı" }
-                    : { tab: "rejected", badge: "b-cancel", text: "Reddedildi" };
+                    ? { tab: "approved", badge: "b-ok", text: t("Js.Review.Status.Approved") }
+                    : { tab: "rejected", badge: "b-cancel", text: t("Js.Review.Status.Rejected") };
 
                 // Yorum satırını güncelle
                 if (item instanceof HTMLElement) {
@@ -309,9 +311,9 @@
                 const activeTab = document.querySelector('.rl-tab[aria-selected="true"]');
                 if (activeTab instanceof HTMLElement) activeTab.click();
 
-                showToast(isApproved ? "Yorum onaylandı ve yayına alındı." : "Yorum reddedildi.", false);
+                showToast(isApproved ? t("Js.Review.Approved.Toast") : t("Js.Review.Rejected.Toast"), false);
             } catch (err) {
-                showToast(err instanceof Error ? err.message : "Durum güncellenemedi.", true);
+                showToast(err instanceof Error ? err.message : t("Js.Review.StatusFailed"), true);
                 buttons.forEach(function (b) { b.disabled = false; });
             }
         });

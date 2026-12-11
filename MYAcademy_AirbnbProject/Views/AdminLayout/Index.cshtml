@@ -4,12 +4,14 @@
 }
 
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 
 <head>
     @await Component.InvokeAsync("AdminLayoutHead")
 
     @await Component.InvokeAsync("AdminLayoutStyle")
+
+    <partial name="_JsResources" />
 </head>
 
 <body>

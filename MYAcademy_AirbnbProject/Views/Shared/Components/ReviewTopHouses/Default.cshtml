@@ -2,20 +2,20 @@
 @using MYAcademy_AirbnbProject.Dtos.ReviewDtos
 @model List<ResultTopHouseDto>
 @{
-    var tr = new CultureInfo("tr-TR");
+    var culture = CultureInfo.CurrentCulture;
     var tops = Model ?? new List<ResultTopHouseDto>();
     var rank = 0;
 }
 
 <article class="rl-panel">
     <div class="rl-panel-head">
-        <h2>En Beğenilen Konaklamalar</h2>
-        <span>Ortalama puan</span>
+        <h2>@L["Review.Top.Title"]</h2>
+        <span>@L["Review.Top.Sub"]</span>
     </div>
 
     @if (!tops.Any())
     {
-        <p class="rl-cat-foot" style="margin-top:8px">Henüz yayında yorumu olan konaklama yok.</p>
+        <p class="rl-cat-foot" style="margin-top:8px">@L["Review.Top.Empty"]</p>
     }
     else
     {
@@ -33,8 +33,8 @@
                         <small>@item.CityName</small>
                     </div>
                     <div class="rl-top-score">
-                        <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>@item.AverageRating.ToString("0.0", tr)</b>
-                        <small>@item.ReviewCount yorum</small>
+                        <b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>@item.AverageRating.ToString("0.0", culture)</b>
+                        <small>@(item.ReviewCount == 1 ? L["Common.Review1"] : L["Common.ReviewsN", item.ReviewCount])</small>
                     </div>
                 </li>
             }

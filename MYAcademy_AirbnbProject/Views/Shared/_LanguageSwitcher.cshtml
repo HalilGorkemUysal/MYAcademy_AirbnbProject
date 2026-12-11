@@ -1,0 +1,47 @@
+﻿@using System.Globalization
+@{
+    var current = CultureInfo.CurrentUICulture.Name;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var langs = new[] { ("tr-TR", "TR"), ("en-US", "EN"), ("de-DE", "DE") };
+}
+<div class="lang-switch" aria-label="@L["Language.Label"]">
+    @foreach (var (code, label) in langs)
+    {
+        <form asp-controller="Language" asp-action="Change" method="post" style="display:inline">
+            <input type="hidden" name="culture" value="@code" />
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <button type="submit" class="lang-btn @(current == code ? "active" : "")"
+                    aria-pressed="@(current == code ? "true" : "false")">
+                @label
+            </button>
+        </form>
+    }
+</div>
+<style>
+    .lang-switch {
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        background: rgba(0,0,0,.05);
+    }
+
+    .lang-btn {
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        color: inherit;
+        opacity: .6;
+    }
+
+        .lang-btn.active {
+            background: #fff;
+            opacity: 1;
+            box-shadow: 0 1px 3px rgba(0,0,0,.12);
+        }
+</style>

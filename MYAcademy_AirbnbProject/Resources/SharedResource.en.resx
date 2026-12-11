@@ -1,0 +1,316 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common.QuickSearch" xml:space="preserve">
+    <value>Quick search…</value>
+  </data>
+  <data name="Language.Label" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Nav.Calendar" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Nav.Cancellations" xml:space="preserve">
+    <value>Cancellation Requests</value>
+  </data>
+  <data name="Nav.Cities" xml:space="preserve">
+    <value>Regions</value>
+  </data>
+  <data name="Nav.Customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Nav.Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav.Houses" xml:space="preserve">
+    <value>Stays</value>
+  </data>
+  <data name="Nav.Logout" xml:space="preserve">
+    <value>Log Out</value>
+  </data>
+  <data name="Nav.Reservations" xml:space="preserve">
+    <value>Reservations</value>
+  </data>
+  <data name="Nav.Reviews" xml:space="preserve">
+    <value>Reviews</value>
+  </data>
+  <data name="Nav.Section.Customers" xml:space="preserve">
+    <value>CUSTOMER MANAGEMENT</value>
+  </data>
+  <data name="Nav.Section.General" xml:space="preserve">
+    <value>GENERAL</value>
+  </data>
+  <data name="Nav.Section.Reservations" xml:space="preserve">
+    <value>RESERVATION MANAGEMENT</value>
+  </data>
+  <data name="Nav.Section.Stays" xml:space="preserve">
+    <value>STAY MANAGEMENT </value>
+  </data>
+  <data name="Nav.Section.System" xml:space="preserve">
+    <value>SYSTEM</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+
+	<data name="Nav.ToggleMenu" xml:space="preserve"><value>Collapse menu</value></data>
+	<data name="Nav.Breadcrumb" xml:space="preserve"><value>Page location</value></data>
+	<data name="Nav.AdminPanel" xml:space="preserve"><value>Admin Panel</value></data>
+	<data name="Common.SearchLabel" xml:space="preserve"><value>Search the panel</value></data>
+	<data name="Nav.Notifications" xml:space="preserve"><value>Notifications ({0} pending reservations)</value></data>
+	<data name="Nav.Account" xml:space="preserve"><value>Account: {0}</value></data>
+	<data name="Nav.Role.Admin" xml:space="preserve"><value>System Administrator</value></data>
+
+	<data name="Nav.MainMenu" xml:space="preserve"><value>Admin menu</value></data>
+
+	<data name="Js.Common.Error" xml:space="preserve"><value>Something went wrong. Please try again.</value></data>
+	<data name="Js.Common.NotFound" xml:space="preserve"><value>Record not found.</value></data>
+	<data name="Js.Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+	<data name="Js.Common.Processing" xml:space="preserve"><value>Processing…</value></data>
+	<data name="Js.Common.Soon" xml:space="preserve"><value>This section will be available soon.</value></data>
+
+	<data name="Js.Layout.ExpandMenu" xml:space="preserve"><value>Expand menu</value></data>
+	<data name="Js.Layout.CollapseMenu" xml:space="preserve"><value>Collapse menu</value></data>
+	<data name="Js.Layout.OpenMenu" xml:space="preserve"><value>Open menu</value></data>
+	<data name="Js.Layout.CloseMenu" xml:space="preserve"><value>Close menu</value></data>
+	<data name="Js.Layout.SoonPage" xml:space="preserve"><value>The {0} page is not ready yet.</value></data>
+	<data name="Js.Layout.LogoutSoon" xml:space="preserve"><value>Session management has not been added yet.</value></data>
+	<data name="Js.Layout.PendingNotif" xml:space="preserve"><value>{0} reservations are awaiting approval.</value></data>
+	<data name="Js.Layout.NoNotif" xml:space="preserve"><value>You have no new notifications.</value></data>
+
+	<data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+	<data name="Review.Subtitle" xml:space="preserve"><value>Review guest feedback, then approve or reject it.</value></data>
+	<data name="Review.PendingButton" xml:space="preserve"><value>Pending</value></data>
+	<data name="Review.New" xml:space="preserve"><value>New Review</value></data>
+	<data name="Review.InsightsLabel" xml:space="preserve"><value>Rating analysis</value></data>
+	<data name="Review.ListTitle" xml:space="preserve"><value>Guest Reviews</value></data>
+	<data name="Review.SortMeta" xml:space="preserve"><value>Newest reviews first</value></data>
+	<data name="Review.TabsLabel" xml:space="preserve"><value>Review status</value></data>
+	<data name="Review.Tab.All" xml:space="preserve"><value>All</value></data>
+	<data name="Review.Tab.Approved" xml:space="preserve"><value>Approved</value></data>
+	<data name="Review.Tab.Pending" xml:space="preserve"><value>Pending</value></data>
+	<data name="Review.Tab.Rejected" xml:space="preserve"><value>Rejected</value></data>
+	<data name="Review.SearchPlaceholder" xml:space="preserve"><value>Search comment, stay ID or user ID…</value></data>
+	<data name="Review.SearchLabel" xml:space="preserve"><value>Search reviews</value></data>
+	<data name="Review.RatingFilterLabel" xml:space="preserve"><value>Filter by rating</value></data>
+	<data name="Review.AllRatings" xml:space="preserve"><value>All ratings</value></data>
+	<data name="Review.Star1" xml:space="preserve"><value>1 star</value></data>
+	<data name="Review.StarsN" xml:space="preserve"><value>{0} stars</value></data>
+	<data name="Review.SortLabel" xml:space="preserve"><value>Sort</value></data>
+	<data name="Review.Sort.Newest" xml:space="preserve"><value>Newest</value></data>
+	<data name="Review.Sort.Oldest" xml:space="preserve"><value>Oldest</value></data>
+	<data name="Review.Sort.High" xml:space="preserve"><value>Highest rating</value></data>
+	<data name="Review.Sort.Low" xml:space="preserve"><value>Lowest rating</value></data>
+	<data name="Review.VisibleMeta" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; reviews shown</value></data>
+	<data name="Review.Empty.Title" xml:space="preserve"><value>No reviews yet</value></data>
+	<data name="Review.Empty.Text" xml:space="preserve"><value>Reviews will appear here once guests leave them.</value></data>
+	<data name="Review.Empty.Link" xml:space="preserve"><value>Add the first review</value></data>
+	<data name="Review.User" xml:space="preserve"><value>User</value></data>
+	<data name="Review.House" xml:space="preserve"><value>Stay</value></data>
+	<data name="Review.Status.Approved" xml:space="preserve"><value>Approved</value></data>
+	<data name="Review.Status.Pending" xml:space="preserve"><value>Pending</value></data>
+	<data name="Review.Status.Rejected" xml:space="preserve"><value>Rejected</value></data>
+	<data name="Review.Status.Unknown" xml:space="preserve"><value>—</value></data>
+	<data name="Review.Visible" xml:space="preserve"><value>Published</value></data>
+	<data name="Review.Hidden" xml:space="preserve"><value>Hidden</value></data>
+	<data name="Review.StarsAria" xml:space="preserve"><value>{0} out of 5</value></data>
+	<data name="Review.ReadMore" xml:space="preserve"><value>Read more</value></data>
+	<data name="Review.Approve" xml:space="preserve"><value>Approve</value></data>
+	<data name="Review.Reject" xml:space="preserve"><value>Reject</value></data>
+	<data name="Review.NoMatch.Title" xml:space="preserve"><value>No matching reviews found</value></data>
+	<data name="Review.NoMatch.Text" xml:space="preserve"><value>Try changing the search, rating or tab.</value></data>
+	<data name="Review.Footer" xml:space="preserve"><value>Total &lt;b&gt;{0}&lt;/b&gt; reviews</value></data>
+	<data name="Review.PreviewLabel" xml:space="preserve"><value>Review preview</value></data>
+
+	<data name="Time.Today" xml:space="preserve"><value>today</value></data>
+	<data name="Time.Yesterday" xml:space="preserve"><value>yesterday</value></data>
+	<data name="Time.DaysAgo" xml:space="preserve"><value>{0} days ago</value></data>
+	<data name="Time.WeekAgo" xml:space="preserve"><value>1 week ago</value></data>
+	<data name="Time.WeeksAgo" xml:space="preserve"><value>{0} weeks ago</value></data>
+	<data name="Time.MonthAgo" xml:space="preserve"><value>1 month ago</value></data>
+	<data name="Time.MonthsAgo" xml:space="preserve"><value>{0} months ago</value></data>
+	<data name="Time.YearAgo" xml:space="preserve"><value>1 year ago</value></data>
+	<data name="Time.YearsAgo" xml:space="preserve"><value>{0} years ago</value></data>
+	<data name="Review.Stats.Label" xml:space="preserve"><value>Review summary</value></data>
+	<data name="Review.Stats.Average" xml:space="preserve"><value>Average Rating</value></data>
+	<data name="Review.Stats.AverageNote" xml:space="preserve"><value>from &lt;b&gt;{0}&lt;/b&gt; published reviews</value></data>
+	<data name="Review.Stats.Total" xml:space="preserve"><value>Total Reviews</value></data>
+	<data name="Review.Stats.TotalNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; new in the last 30 days</value></data>
+	<data name="Review.Stats.Pending" xml:space="preserve"><value>Pending Approval</value></data>
+	<data name="Review.Stats.OldestPending" xml:space="preserve"><value>Oldest: &lt;b&gt;{0}&lt;/b&gt;</value></data>
+	<data name="Review.Stats.NoPending" xml:space="preserve"><value>No pending reviews</value></data>
+	<data name="Review.Stats.Hidden" xml:space="preserve"><value>Hidden</value></data>
+	<data name="Review.Stats.RejectedNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; rejected</value></data>
+	<data name="Review.Stats.InactiveNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; inactive</value></data>
+	<data name="Review.Stats.Positive" xml:space="preserve"><value>Positive Rate</value></data>
+	<data name="Review.Stats.PositiveNote" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; reviews rated 4 or higher</value></data>
+
+	<data name="Js.Common.Loading" xml:space="preserve"><value>Loading…</value></data>
+	<data name="Js.Review.ReadMore" xml:space="preserve"><value>Read more</value></data>
+	<data name="Js.Review.ShowLess" xml:space="preserve"><value>Show less</value></data>
+	<data name="Js.Review.VisibleMeta" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; reviews shown</value></data>
+	<data name="Js.Review.Sort.Newest" xml:space="preserve"><value>Newest reviews first</value></data>
+	<data name="Js.Review.Sort.Oldest" xml:space="preserve"><value>Oldest reviews first</value></data>
+	<data name="Js.Review.Sort.High" xml:space="preserve"><value>Highest rated first</value></data>
+	<data name="Js.Review.Sort.Low" xml:space="preserve"><value>Lowest rated first</value></data>
+	<data name="Js.Review.Approve.Title" xml:space="preserve"><value>Approve review</value></data>
+	<data name="Js.Review.Reject.Title" xml:space="preserve"><value>Reject review</value></data>
+	<data name="Js.Review.Approve.Text" xml:space="preserve"><value>This {0}-star review will be approved and published on the site.</value></data>
+	<data name="Js.Review.Reject.Text" xml:space="preserve"><value>This {0}-star review will be rejected and hidden from the site.</value></data>
+	<data name="Js.Review.Approve.Confirm" xml:space="preserve"><value>Yes, approve</value></data>
+	<data name="Js.Review.Reject.Confirm" xml:space="preserve"><value>Yes, reject</value></data>
+	<data name="Js.Review.Status.Approved" xml:space="preserve"><value>Approved</value></data>
+	<data name="Js.Review.Status.Rejected" xml:space="preserve"><value>Rejected</value></data>
+	<data name="Js.Review.Approved.Toast" xml:space="preserve"><value>Review approved and published.</value></data>
+	<data name="Js.Review.Rejected.Toast" xml:space="preserve"><value>Review rejected.</value></data>
+	<data name="Js.Review.StatusFailed" xml:space="preserve"><value>Could not update the status. Please refresh the page and try again.</value></data>
+	<data name="Js.Review.Preview.NotFound" xml:space="preserve"><value>Review not found.</value></data>
+	<data name="Js.Review.Preview.Failed" xml:space="preserve"><value>Could not load the preview.</value></data>
+
+	<data name="Common.Review1" xml:space="preserve"><value>1 review</value></data>
+	<data name="Common.ReviewsN" xml:space="preserve"><value>{0} reviews</value></data>
+	<data name="Review.Dist.Title" xml:space="preserve"><value>Rating Distribution</value></data>
+	<data name="Review.Dist.Sub" xml:space="preserve"><value>Published reviews</value></data>
+	<data name="Review.Dist.Empty" xml:space="preserve"><value>No published reviews yet</value></data>
+	<data name="Review.Dist.TotalNote" xml:space="preserve"><value>{0} published reviews</value></data>
+	<data name="Review.Cat.Title" xml:space="preserve"><value>Category Scores</value></data>
+	<data name="Review.Cat.Sub" xml:space="preserve"><value>Out of 5</value></data>
+	<data name="Review.Cat.Empty" xml:space="preserve"><value>No categories with published reviews yet.</value></data>
+	<data name="Review.Cat.Tooltip" xml:space="preserve"><value>{0} reviews · {1} stays</value></data>
+	<data name="Review.Cat.Lowest" xml:space="preserve"><value>Most room for improvement: &lt;b&gt;{0}&lt;/b&gt; ({1})</value></data>
+	<data name="Review.Cat.Uncategorized" xml:space="preserve"><value>Uncategorized</value></data>
+	<data name="Review.Top.Title" xml:space="preserve"><value>Top-Rated Stays</value></data>
+	<data name="Review.Top.Sub" xml:space="preserve"><value>Average rating</value></data>
+	<data name="Review.Top.Empty" xml:space="preserve"><value>No stays with published reviews yet.</value></data>
+
+	<data name="Common.Close" xml:space="preserve"><value>Close</value></data>
+	<data name="House.PerNight" xml:space="preserve"><value>/ night</value></data>
+	<data name="House.Spec.Guests1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; guest</value></data>
+	<data name="House.Spec.GuestsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; guests</value></data>
+	<data name="House.Spec.Bedrooms1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; bedroom</value></data>
+	<data name="House.Spec.BedroomsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; bedrooms</value></data>
+	<data name="House.Spec.Beds1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; bed</value></data>
+	<data name="House.Spec.BedsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; beds</value></data>
+	<data name="House.Spec.Baths1" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; bathroom</value></data>
+	<data name="House.Spec.BathsN" xml:space="preserve"><value>&lt;b&gt;{0}&lt;/b&gt; bathrooms</value></data>
+	<data name="Review.Preview.UnknownUser" xml:space="preserve"><value>Unknown user</value></data>
+	<data name="Review.Preview.HouseMissing.Title" xml:space="preserve"><value>Stay not found</value></data>
+	<data name="Review.Preview.HouseMissing.Text" xml:space="preserve"><value>The listing this review belongs to may have been deleted.</value></data>
+	<data name="Review.Preview.OpenListing" xml:space="preserve"><value>Open listing page</value></data>
+</root>
